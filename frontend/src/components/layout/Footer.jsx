@@ -105,7 +105,13 @@ export default function Footer() {
         <button
           type="button"
           className="mbs-footer-top-tab"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => {
+            if (window.__lenis) {
+              window.__lenis.scrollTo(0);
+            } else {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
         >
           <InvertedCorner position="tl" className="mbs-footer-top-corner-l" />
           <InvertedCorner position="tl" className="mbs-footer-top-corner-b" />
