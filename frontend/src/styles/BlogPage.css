@@ -1607,3 +1607,27 @@ html.dark .mbs-blogpage .mbs-blog-filters.mbs-editorial-filters {
     gap: 14px 20px;
   }
 }
+/* Fix Blog category labels in bright theme */
+
+.mbs-blog-label,
+.mbs-editorial-category-name,
+.mbs-editorial-count {
+  color: #171717 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.mbs-blog-label {
+  display: block !important;
+}
+
+.mbs-editorial-category {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.mbs-editorial-category.is-active
+.mbs-editorial-category-name {
+  color: #171717 !important;
+}
