@@ -197,7 +197,6 @@ export default function Header({ isDark = false, onToggleTheme }) {
                   aria-expanded={openDropdown === "services"}
                 >
                   <span className="mbs-link">Services</span>
-                  <span className="mbs-nav-badge">13</span>
                 </Link>
 
                 <div className="mbs-mega-dropdown">
@@ -457,7 +456,6 @@ export default function Header({ isDark = false, onToggleTheme }) {
             <div className="mbs-mobile-links">
               <Link to="/services" onClick={closeAll}>
                 Services
-                <span className="mbs-mobile-badge">13</span>
               </Link>
 
               <Link to="/portfolio" onClick={closeAll}>
