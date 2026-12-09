@@ -111,9 +111,18 @@ export default function Header({ isDark = false, onToggleTheme }) {
   // Prevent background scrolling on mobile
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+<<<<<<< HEAD
+    if (mobileOpen) {
+      window.__lenis?.stop();
+    } else {
+      window.__lenis?.start();
+    }
+=======
 
+>>>>>>> d455b4c50e836fb64a69bb04f7cfff95c08702ca
     return () => {
       document.body.style.overflow = "";
+      window.__lenis?.start();
     };
   }, [mobileOpen]);
 
@@ -387,8 +396,16 @@ export default function Header({ isDark = false, onToggleTheme }) {
           </div>
         </div>
 
+<<<<<<< HEAD
+        {/* MOBILE FULL-WIDTH SLIDE-DOWN MENU */}
+        <div
+          className={`mbs-mobile-drawer ${mobileOpen ? "is-open" : ""}`}
+          data-lenis-prevent
+        >
+=======
         {/* MOBILE DRAWER */}
         <div className={`mbs-mobile-drawer ${mobileOpen ? "is-open" : ""}`}>
+>>>>>>> d455b4c50e836fb64a69bb04f7cfff95c08702ca
           <div className="mbs-mobile-inner">
             <div className="mbs-mobile-eyebrow">
               <span className="mbs-dot" />

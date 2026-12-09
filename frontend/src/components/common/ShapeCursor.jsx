@@ -72,7 +72,7 @@ export default function ShapeCursor() {
         ) : cursorMode === "close" ? (
           <X size={24} />
         ) : (
-          <ArrowUpRight size={28} strokeWidth={1.75} />
+          <ArrowUpRight size={28} strokeWidth={1.35} />
         )}
       </span>
     </div>

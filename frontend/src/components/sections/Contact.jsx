@@ -13,7 +13,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Pause,
   Play,
 } from "lucide-react";
 import { faqs } from "../../data/faqs";
@@ -37,7 +36,7 @@ const HEAR_ABOUT_OPTIONS = [
 export default function Contact() {
   const [sent, setSent] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
 
@@ -103,6 +102,16 @@ export default function Contact() {
     setSent(true);
   };
 
+  const toggleVideoSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play();
+    }
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  };
+
   return (
     <section
       className="mbs-contact-page"
@@ -136,34 +145,22 @@ export default function Contact() {
           </div>
 
           <div className="mbs-contact-media-card">
-            {isPlaying ? (
-              <video
-                ref={videoRef}
-                className="mbs-contact-media-video"
-                src="/videos/showreel.mp4"
-                autoPlay
-                loop
-                playsInline
-                onEnded={() => setIsPlaying(false)}
-              />
-            ) : (
-              <img
-                className="mbs-contact-media-video"
-                src="/images/our_culture.JPG"
-                alt="Firevy studio culture"
-              />
-            )}
+            <video
+              ref={videoRef}
+              className="mbs-contact-media-video"
+              src="/videos/showreel.mp4"
+              autoPlay
+              muted={isMuted}
+              loop
+              playsInline
+            />
             <button
               type="button"
               className="mbs-contact-media-play"
-              onClick={() => setIsPlaying((prev) => !prev)}
-              aria-label={isPlaying ? "Pause studio video" : "Play studio video"}
+              onClick={toggleVideoSound}
+              aria-label={isMuted ? "Unmute studio video" : "Mute studio video"}
             >
-              {isPlaying ? (
-                <Pause size={15} fill="currentColor" />
-              ) : (
-                <Play size={15} fill="currentColor" style={{ marginLeft: 2 }} />
-              )}
+              <Play size={15} fill="currentColor" style={{ marginLeft: 2 }} />
             </button>
           </div>
         </div>

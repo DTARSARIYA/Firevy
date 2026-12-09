@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Outlet } from "react-router";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Header from "./Header";
 import Footer from "./Footer";
 import ScrollToTop from "../common/ScrollToTop";
@@ -11,6 +15,7 @@ import {
 
 /**
  * Shared page shell rendering MadeByShape-matched fixed header,
+ * Lenis smooth scrolling synced with GSAP ScrollTrigger,
  * active route content, rounded dark footer, SVG goo filters,
  * custom cursor follower, and sticky floating contact badge.
  */
@@ -47,6 +52,37 @@ export default function Layout() {
       // Ignore storage errors
     }
   }, [isDark]);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return undefined;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+    });
+
+    window.__lenis = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      if (window.__lenis === lenis) {
+        delete window.__lenis;
+      }
+    };
+  }, []);
 
   return (
     <div className="mbs-site-shell">

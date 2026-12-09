@@ -1,273 +1,511 @@
-import React, { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import AboutHero from "../components/sections/AboutHero";
-import OurStory from "../components/sections/OurStory";
-import OurApproach from "../components/sections/OurApproach";
-import OurTeam from "../components/sections/OurTeam";
-import WhyFirevy from "../components/sections/WhyFirevy";
-import Testimonials from "../components/sections/Testimonials";
-import AboutCTA from "../components/sections/AboutCTA";
-import StudioSlider from "../components/services/StudioSlider";
-import "../styles/ServicesPage.css";
-import "../styles/AboutPage.css";
+import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
+import { ArrowUpRight, Award, Pause, Play, X } from "lucide-react";
+import { GooeyButton, InvertedCorner } from "../components/common/ShapePrimitives";
+import TeamPortraitCard from "../components/common/TeamPortraitCard";
+import BlogAndAiBand from "../components/sections/BlogAndAiBand";
+import {
+  aboutHeroContent,
+  ourTeamPageData,
+  storyContent,
+  teamMembers,
+  testimonials,
+} from "../data/aboutData";
+import showreelVideo from "../assets/videos/showreel.mp4";
+import workBrandVideo from "../assets/videos/work-brand.mp4";
+import teamImg from "../assets/about/team.jpeg";
+import cultureImg from "../assets/about/our_culture.JPG";
+import tushilImg from "../assets/about/Tushil_mayani.JPG";
+import yashImg from "../assets/about/Yash_Mayani.JPG";
+import sahajImg from "../assets/about/Sahaj_Maniya.JPG";
+import "../styles/MadeByShapeAbout.css";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+const ARC_PHOTOS = [
+  { src: teamImg, alt: "Firevy studio collaboration" },
+  { src: tushilImg, alt: "Mr. Tushil Mayani — CEO & Co-Founder" },
+  { src: cultureImg, alt: "Life and culture at Firevy" },
+  { src: yashImg, alt: "Mr. Yash Mayani — CTO & Co-Founder" },
+  { src: sahajImg, alt: "Sahaj Maniya — HR Lead & Project Manager" },
+];
+
+const LAURELS = [
+  { title: "5.0 Google", sub: "From 69 client reviews" },
+  { title: "23+ Years", sub: "Crafting since 2002" },
+  { title: "2800+ Clients", sub: "Across 30+ countries" },
+  { title: "1500+ Projects", sub: "Products & platforms" },
+  { title: "ISO 27001", sub: "2013 Security certified" },
+];
+
+const STATS_FOUR = [
+  {
+    label: "Global clients",
+    value: "2800+",
+    desc: "Startups, digital agencies and enterprises served worldwide.",
+  },
+  {
+    label: "Products shipped",
+    value: "1500+",
+    desc: "Web platforms, mobile apps, cloud migrations and AI tools.",
+  },
+  {
+    label: "Engineering craft",
+    value: "23+",
+    desc: "Years of dependable software delivery since 2002.",
+  },
+  {
+    label: "Security standard",
+    value: "98%",
+    desc: "Long-term partner retention backed by ISO 27001 quality.",
+  },
+];
+
+const CLIENT_TILES = [
+  "Google",
+  "Microsoft",
+  "Amazon",
+  "Adani",
+  "Meta",
+  "IBM",
+  "NVIDIA",
+  "Oracle",
+  "Salesforce",
+  "Clutch",
+];
 
 /**
- * Dedicated Firevy About Us page (/about) in the MadeByShape-inspired
- * editorial layout with GSAP SplitText + ScrollTrigger kinetic typography.
+ * 1:1 MadeByShape-cloned Firevy About Page (/about)
+ * featuring tilted photo arc, editorial story + 5 laurels, full-width showreel,
+ * staggered team cards, 4-column stats, dark client showcase, behind-the-scenes
+ * video cutout, reviews grid, culture split, blog carousel, and AI collage.
  */
-export default function AboutPage() {
-  const pageRef = useRef(null);
+export default function AboutPage({ compactTop = false }) {
+  const showreelRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [modalVideo, setModalVideo] = useState(null);
 
-  useLayoutEffect(() => {
-    if (!pageRef.current) return undefined;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reducedMotion) return undefined;
-
-    let ctx;
-    let cancelled = false;
-    const splits = [];
-    const hoverCleanups = [];
-
-    const runAnimations = () => {
-      if (cancelled || !pageRef.current) return;
-
-      ctx = gsap.context(() => {
-        // 1. Hero kinetic entrance
-        const heroTl = gsap.timeline({ defaults: { ease: "expo.out" } });
-
-        const heroLabel = pageRef.current.querySelector(".ab-hero .ab-label");
-        if (heroLabel) {
-          heroTl.from(heroLabel, { y: 18, opacity: 0, duration: 0.6 }, 0);
-        }
-
-        const heroLines = gsap.utils.toArray(".ab-hero-line", pageRef.current);
-        if (heroLines.length) {
-          const titleSplit = SplitText.create(heroLines, {
-            type: "words,chars",
-            wordsClass: "ab-split-word",
-          });
-          splits.push(titleSplit);
-          heroTl.from(
-            titleSplit.chars,
-            {
-              yPercent: 115,
-              rotateZ: 3,
-              opacity: 0,
-              duration: 0.95,
-              stagger: { each: 0.014, from: "start" },
-            },
-            0.08
-          );
-        }
-
-        const heroLead = pageRef.current.querySelector(".ab-hero-lead");
-        if (heroLead) {
-          const leadSplit = SplitText.create(heroLead, {
-            type: "lines,words",
-            mask: "lines",
-            wordsClass: "ab-split-word",
-          });
-          splits.push(leadSplit);
-          heroTl.from(
-            leadSplit.lines,
-            {
-              yPercent: 110,
-              opacity: 0,
-              duration: 0.85,
-              ease: "power4.out",
-              stagger: 0.08,
-            },
-            0.32
-          );
-        }
-
-        const heroBody = pageRef.current.querySelector(".ab-hero-body");
-        if (heroBody) {
-          heroTl.from(
-            heroBody,
-            { y: 18, opacity: 0, duration: 0.7, ease: "power3.out" },
-            0.46
-          );
-        }
-
-        // 2. Oversized display word ("Approach") — char cascade + horizontal scrub
-        const giantWords = gsap.utils.toArray(".ab-giant-word", pageRef.current);
-        giantWords.forEach((heading) => {
-          const wordSplit = SplitText.create(heading, {
-            type: "chars",
-            mask: "chars",
-          });
-          splits.push(wordSplit);
-
-          gsap.from(wordSplit.chars, {
-            yPercent: 115,
-            rotateZ: 4,
-            opacity: 0,
-            duration: 0.9,
-            ease: "expo.out",
-            stagger: 0.045,
-            scrollTrigger: {
-              trigger: heading,
-              start: "top 86%",
-              once: true,
-            },
-          });
-
-          gsap.to(heading, {
-            x: () => (window.innerWidth > 680 ? -28 : -10),
-            ease: "none",
-            scrollTrigger: {
-              trigger: heading.closest(".ab-approach") || heading,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1,
-            },
-          });
-        });
-
-        // 3. Section headings & narrative leads — masked line reveals
-        const lineTargets = gsap.utils.toArray(
-          ".ab-showcase-statement, .ab-story-heading, .ab-story-lead, .ab-approach-desc, .ab-section-title, .ab-testimonials-intro h2, .sp-slider-head h2",
-          pageRef.current
-        );
-        lineTargets.forEach((el) => {
-          const lineSplit = SplitText.create(el, {
-            type: "lines,words",
-            mask: "lines",
-            wordsClass: "ab-split-word",
-          });
-          splits.push(lineSplit);
-
-          gsap.from(lineSplit.lines, {
-            yPercent: 110,
-            opacity: 0,
-            duration: 0.85,
-            ease: "power4.out",
-            stagger: 0.08,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 86%",
-              once: true,
-            },
-          });
-        });
-
-        // 4. Studio metrics count-in lift
-        const storyMetrics = pageRef.current.querySelectorAll(
-          ".ab-metric-item strong"
-        );
-        if (storyMetrics.length) {
-          gsap.from(storyMetrics, {
-            y: 24,
-            opacity: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            stagger: 0.08,
-            scrollTrigger: {
-              trigger: ".ab-metrics-row",
-              start: "top 88%",
-              once: true,
-            },
-          });
-        }
-
-        // 5. Interactive approach row titles — hover character wave
-        const approachTriggers = gsap.utils.toArray(
-          ".ab-approach-trigger",
-          pageRef.current
-        );
-        approachTriggers.forEach((trigger) => {
-          const titleEl = trigger.querySelector(".ab-approach-heading h3");
-          if (!titleEl) return;
-          const rowSplit = SplitText.create(titleEl, {
-            type: "words,chars",
-            wordsClass: "ab-split-word",
-          });
-          splits.push(rowSplit);
-
-          const onEnter = () => {
-            if (window.matchMedia("(pointer: coarse)").matches) return;
-            gsap.fromTo(
-              rowSplit.chars,
-              { y: 0 },
-              {
-                y: -4,
-                duration: 0.22,
-                ease: "power2.out",
-                stagger: { each: 0.012, yoyo: true, repeat: 1 },
-                overwrite: "auto",
-              }
-            );
-          };
-
-          trigger.addEventListener("mouseenter", onEnter);
-          hoverCleanups.push(() =>
-            trigger.removeEventListener("mouseenter", onEnter)
-          );
-        });
-
-        // 6. Closing CTA oversized headline — masked char cascade
-        const closingLines = gsap.utils.toArray(
-          ".ab-closing-line",
-          pageRef.current
-        );
-        if (closingLines.length) {
-          const closingSplit = SplitText.create(closingLines, {
-            type: "words,chars",
-            wordsClass: "ab-split-word",
-          });
-          splits.push(closingSplit);
-
-          gsap.from(closingSplit.chars, {
-            yPercent: 115,
-            rotateZ: 3,
-            opacity: 0,
-            duration: 0.9,
-            ease: "expo.out",
-            stagger: 0.018,
-            scrollTrigger: {
-              trigger: ".ab-closing-title",
-              start: "top 86%",
-              once: true,
-            },
-          });
-        }
-      }, pageRef);
-
-      ScrollTrigger.refresh();
-    };
-
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(runAnimations);
+  useEffect(() => {
+    if (modalVideo) {
+      window.__lenis?.stop();
     } else {
-      runAnimations();
+      window.__lenis?.start();
     }
-
     return () => {
-      cancelled = true;
-      hoverCleanups.forEach((fn) => fn());
-      splits.forEach((s) => s.revert());
-      ctx?.revert();
+      window.__lenis?.start();
     };
-  }, []);
+  }, [modalVideo]);
+
+  const toggleShowreel = () => {
+    const vid = showreelRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play();
+      setPaused(false);
+    } else {
+      vid.pause();
+      setPaused(true);
+    }
+  };
 
   return (
-    <div className="about-page" ref={pageRef}>
-      <AboutHero />
-      <OurStory />
-      <OurApproach />
-      <OurTeam />
-      <WhyFirevy />
-      <Testimonials />
-      <AboutCTA />
-      <StudioSlider />
+    <div className="mbs-about-page">
+      {/* 1. CENTERED HERO + CURVED TILTED PHOTO ARC */}
+      <section
+        className="mbs-ab-hero"
+        style={compactTop ? { paddingTop: 48 } : undefined}
+      >
+        <div className="mbs-container">
+          <div className="mbs-pad">
+            <div className="mbs-eyebrow">
+              <span className="mbs-dot" aria-hidden="true" />
+              {aboutHeroContent.label}
+            </div>
+            <h1 className="mbs-ab-hero-title">
+              Good software
+              <br />
+              makes life better.
+            </h1>
+
+            <div className="mbs-ab-arc">
+              {ARC_PHOTOS.map((photo) => (
+                <div className="mbs-ab-arc-card" key={photo.alt}>
+                  <img src={photo.src} alt={photo.alt} />
+                </div>
+              ))}
+            </div>
+
+            <GooeyButton
+              variant="lime"
+              onClick={() => {
+                const target = document.getElementById("about-story");
+                if (target) {
+                  if (window.__lenis) {
+                    window.__lenis.scrollTo(target);
+                  } else {
+                    target.scrollIntoView({ behavior: "smooth" });
+                  }
+                }
+              }}
+            >
+              Learn about us
+            </GooeyButton>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. EDITORIAL STORY SPLIT + 5 RECOGNITION LAURELS */}
+      <section className="mbs-ab-story" id="about-story">
+        <div className="mbs-container">
+          <div className="mbs-pad">
+            <div className="mbs-ab-story-grid">
+              <div>
+                <div className="mbs-eyebrow">
+                  <span className="mbs-dot" aria-hidden="true" />
+                  About us
+                </div>
+                <h2 className="mbs-ab-story-h2">
+                  {storyContent.titleStart} {storyContent.titleAccent}
+                </h2>
+              </div>
+
+              <div>
+                <p className="mbs-ab-story-lead">{storyContent.lead}</p>
+                {storyContent.paragraphs.map((p) => (
+                  <p className="mbs-ab-story-copy" key={p.slice(0, 24)}>
+                    {p}
+                  </p>
+                ))}
+                <p className="mbs-ab-story-copy">
+                  {storyContent.visionText}{" "}
+                  <Link to="/company/ceo-message" className="mbs-inline-link">
+                    Read our CEO message
+                  </Link>{" "}
+                  or explore our{" "}
+                  <Link to="/company/brochure" className="mbs-inline-link">
+                    company profile
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+
+            <div className="mbs-laurels-row">
+              {LAURELS.map((item) => (
+                <div className="mbs-laurel-item" key={item.title}>
+                  <Award size={20} strokeWidth={1.6} />
+                  <strong>{item.title}</strong>
+                  <span>{item.sub}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. FULL-WIDTH SHOWREEL VIDEO CARD */}
+      <section className="mbs-ab-video-band">
+        <div className="mbs-container">
+          <div className="mbs-pad">
+            <div className="mbs-ab-video-frame">
+              <video
+                ref={showreelRef}
+                src={showreelVideo}
+                preload="auto"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+              <div className="mbs-ab-video-cutout">
+                <InvertedCorner position="tl" className="mbs-cutout-tl-corner" />
+                <InvertedCorner position="tl" className="mbs-cutout-tr-corner" />
+                <GooeyButton
+                  variant="lime"
+                  icon={paused ? "play" : "arrow"}
+                  onClick={toggleShowreel}
+                >
+                  {paused ? "Play reel" : "Pause reel"}
+                </GooeyButton>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. OUR TEAM — STAGGERED HORIZONTAL PORTRAIT CARDS */}
+      <section className="mbs-ab-team-section">
+        <div className="mbs-container">
+          <div className="mbs-pad">
+            <div className="mbs-ab-centered-head">
+              <div className="mbs-eyebrow">
+                <span className="mbs-dot" aria-hidden="true" />
+                Our Team
+              </div>
+              <h2>Multiple personalities, No egos.</h2>
+            </div>
+
+            <div className="mbs-ab-team-track" data-lenis-prevent>
+              {teamMembers.map((member, index) => (
+                <TeamPortraitCard
+                  key={member.id}
+                  member={member}
+                  staggered={index % 2 === 1}
+                />
+              ))}
+
+              <Link to="/company/careers" className="mbs-team-join-card">
+                <div>
+                  <div className="mbs-eyebrow" style={{ color: "#010202" }}>
+                    <span className="mbs-dot" aria-hidden="true" />
+                    You?
+                  </div>
+                  <h3>Want to work at Firevy?</h3>
+                </div>
+                <span className="mbs-link">
+                  View open roles <ArrowUpRight size={15} />
+                </span>
+              </Link>
+            </div>
+
+            <div className="mbs-ab-center-cta">
+              <GooeyButton to="/company/our-team" variant="lime">
+                Meet the whole Team
+              </GooeyButton>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. 4-COLUMN STATS ROW */}
+      <section className="mbs-ab-stats">
+        <div className="mbs-container">
+          <div className="mbs-pad">
+            <div className="mbs-ab-stats-grid">
+              {STATS_FOUR.map((stat) => (
+                <div className="mbs-ab-stat-card" key={stat.label}>
+                  <span className="mbs-ab-stat-label">{stat.label}</span>
+                  <strong className="mbs-ab-stat-num">{stat.value}</strong>
+                  <p className="mbs-ab-stat-desc">{stat.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. DARK ROUNDED CLIENT SHOWCASE BAND */}
+      <section>
+        <div className="mbs-container">
+          <div className="mbs-ab-dark-band">
+            <div className="mbs-ab-dark-cutout">
+              <div className="mbs-eyebrow">
+                <span className="mbs-dot" aria-hidden="true" />
+                Trusted Globally
+              </div>
+              <InvertedCorner
+                position="tl"
+                className="mbs-footer-social-corner-r"
+              />
+              <InvertedCorner
+                position="tl"
+                className="mbs-footer-social-corner-b"
+              />
+            </div>
+
+            <div className="mbs-container">
+              <div className="mbs-pad">
+                <div className="mbs-ab-dark-head">
+                  <h2>
+                    We work with start-up businesses through to global
+                    organisations.
+                  </h2>
+                  <div>
+                    <GooeyButton to="/contact" variant="lime">
+                      Get in touch today
+                    </GooeyButton>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mbs-client-cards-marquee">
+              <div className="mbs-client-cards-track">
+                {[0, 1].map((dup) =>
+                  CLIENT_TILES.map((name) => (
+                    <div key={`r1-${dup}-${name}`} className="mbs-client-tile">
+                      {name}
+                    </div>
+                  ))
+                )}
+              </div>
+              <div className="mbs-client-cards-track is-reverse">
+                {[0, 1].map((dup) =>
+                  [...CLIENT_TILES].reverse().map((name) => (
+                    <div key={`r2-${dup}-${name}`} className="mbs-client-tile">
+                      {name}
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. BEHIND THE SCENES VIDEO + REVIEWS + CULTURE SPLIT */}
+      <section className="mbs-ab-reviews">
+        <div className="mbs-container">
+          <div className="mbs-pad">
+            <div
+              className="mbs-testimonial-card"
+              style={{ marginBottom: 72 }}
+              data-cursor="play"
+              role="button"
+              tabIndex={0}
+              onClick={() => setModalVideo(workBrandVideo)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setModalVideo(workBrandVideo);
+                }
+              }}
+            >
+              <video
+                className="mbs-testimonial-video"
+                src={workBrandVideo}
+                poster={cultureImg}
+                preload="auto"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+              <div className="mbs-testimonial-scrim" aria-hidden="true" />
+
+              <div className="mbs-testimonial-quote-wrap">
+                <div className="mbs-testimonial-goo">
+                  <span className="mbs-testimonial-line">Behind the scenes</span>
+                  <span className="mbs-testimonial-line">
+                    at Firevy.Co Studio
+                  </span>
+                </div>
+                <div className="mbs-testimonial-author-cutout">
+                  <GooeyButton
+                    variant="lime"
+                    icon="play"
+                    onClick={() => setModalVideo(workBrandVideo)}
+                  >
+                    Watch now
+                  </GooeyButton>
+                  <InvertedCorner
+                    position="tl"
+                    className="mbs-hero-cta-corner-b"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="mbs-testimonial-play-btn"
+                aria-label="Play behind the scenes video"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setModalVideo(workBrandVideo);
+                }}
+              >
+                <Play size={20} fill="currentColor" />
+              </button>
+            </div>
+
+            <div className="mbs-ab-reviews-head">
+              <div>
+                <div className="mbs-eyebrow">
+                  <span className="mbs-dot" aria-hidden="true" />
+                  Client Voices
+                </div>
+                <h2>People love us, and we love them</h2>
+              </div>
+              <GooeyButton to="/company/testimonials" variant="lime">
+                All testimonials
+              </GooeyButton>
+            </div>
+
+            <div className="mbs-ab-reviews-grid">
+              {testimonials.slice(0, 3).map((item) => (
+                <article className="mbs-ab-review-card" key={item.id}>
+                  <span className="mbs-tag-pill">{item.projectTag}</span>
+                  <blockquote>&ldquo;{item.quote}&rdquo;</blockquote>
+                  <div>
+                    <strong>{item.author}</strong>
+                    <div style={{ fontSize: 13, color: "var(--mbs-muted)" }}>
+                      {item.role}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mbs-ab-culture-split" style={{ marginTop: 72 }}>
+              <div className="mbs-ab-culture-photo">
+                <img src={cultureImg} alt="Firevy studio culture" />
+              </div>
+
+              <div>
+                <div className="mbs-eyebrow">
+                  <span className="mbs-dot" aria-hidden="true" />
+                  Our Culture
+                </div>
+                <h2 className="mbs-ab-story-h2" style={{ marginBottom: 18 }}>
+                  A studio built on honesty, mentorship and ownership.
+                </h2>
+                <p className="mbs-ab-story-copy">
+                  &ldquo;{ourTeamPageData.firevianQuote.quote}&rdquo;
+                </p>
+                <p
+                  className="mbs-ab-story-copy"
+                  style={{ color: "var(--mbs-ink)", fontWeight: 400 }}
+                >
+                  — {ourTeamPageData.firevianQuote.name},{" "}
+                  {ourTeamPageData.firevianQuote.role}
+                </p>
+                <div style={{ marginTop: 24 }}>
+                  <GooeyButton to="/company/events-activities" variant="lime">
+                    Learn about our culture
+                  </GooeyButton>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8 & 9. BLOG CAROUSEL + AI COLLAGE */}
+      <BlogAndAiBand />
+
+      {modalVideo && (
+        <div
+          className="mbs-video-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Firevy studio video"
+          data-lenis-prevent
+          onClick={() => setModalVideo(null)}
+        >
+          <div
+            className="mbs-video-modal-box"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="mbs-video-modal-close"
+              onClick={() => setModalVideo(null)}
+              aria-label="Close video"
+            >
+              <X size={20} />
+            </button>
+            <video src={modalVideo} controls autoPlay playsInline />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

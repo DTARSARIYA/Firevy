@@ -412,9 +412,40 @@ html.dark .mbs-contact-page .faq-question {
 
 html.dark .mbs-contact-page .studio-desc,
 html.dark .mbs-contact-page .faq-desc,
+html.dark .mbs-contact-page .faq-panel-inner,
 html.dark .mbs-contact-page .faq-panel-inner p,
 html.dark .mbs-contact-page .faq-panel-inner li {
   color: var(--mbs-subink);
+}
+
+html.dark .mbs-contact-page .faq-panel-inner a {
+  color: var(--mbs-lime);
+}
+
+html.dark .mbs-contact-page .studio-address svg {
+  color: var(--mbs-lime);
+}
+
+html.dark .mbs-contact-page .studio-socials a {
+  background: var(--mbs-control);
+  color: var(--mbs-ink);
+}
+
+html.dark .mbs-contact-page .studio-socials a:hover {
+  background: var(--mbs-lime);
+  color: var(--mbs-lime-ink);
+}
+
+html.dark .mbs-contact-page .studio-btn,
+html.dark .mbs-contact-page .faq-cta {
+  background: var(--mbs-lime);
+  color: var(--mbs-lime-ink);
+}
+
+html.dark .mbs-contact-page .studio-btn:hover,
+html.dark .mbs-contact-page .faq-cta:hover {
+  background: var(--mbs-lime-hover);
+  color: var(--mbs-lime-ink);
 }
 
 html.dark .mbs-contact-page .faq-eyebrow {
@@ -426,5 +457,28 @@ html.dark .mbs-contact-page .faq-eyebrow-dot {
 }
 
 html.dark .mbs-contact-page .faq-item {
+  background: var(--mbs-surface);
   border-color: var(--mbs-border);
+}
+
+html.dark .mbs-contact-page .faq-item:hover {
+  background: var(--mbs-control);
+  border-color: var(--mbs-muted);
+}
+
+html.dark .mbs-contact-page .faq-item.is-open {
+  background: var(--mbs-surface);
+  border-color: var(--mbs-lime);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .mbs-contact-page .faq-arrow {
+  background: var(--mbs-control);
+  color: var(--mbs-ink);
+}
+
+html.dark .mbs-contact-page .faq-trigger:hover .faq-arrow,
+html.dark .mbs-contact-page .faq-item.is-open .faq-arrow {
+  background: var(--mbs-lime);
+  color: var(--mbs-lime-ink);
 }
