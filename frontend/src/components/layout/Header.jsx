@@ -366,7 +366,7 @@ pathname.startsWith("/blog")                      ? "is-active"
               {/* CONTACT */}
               <div className="mbs-nav-item">
                 <Link
-                  to="/project-planner"
+                  to="/contact"
                   className={`mbs-nav-link ${
                     pathname.startsWith("/contact")
                       ? "is-active"
@@ -470,7 +470,7 @@ pathname.startsWith("/blog")                      ? "is-active"
                 Blog
               </Link>
 
-              <Link to="/project-planner" onClick={closeAll}>
+              <Link to="/contact" onClick={closeAll}>
                 Contact
               </Link>
             </div>
