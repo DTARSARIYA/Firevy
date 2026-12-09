@@ -1,0 +1,375 @@
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import Logo from "../common/Logo";
+import { GooeyButton } from "../common/ShapePrimitives";
+import teamPhoto from "../../assets/about/team.jpeg";
+import culturePhoto from "../../assets/about/our_culture.JPG";
+import "../../styles/Header.css";
+
+const SERVICES_MENU = [
+  {
+    title: "Product & UX Design",
+    desc: "Research-led UX, prototypes and UI systems built for clarity.",
+    to: "/services/product-ux-design",
+  },
+  {
+    title: "Custom Software",
+    desc: "Scalable SaaS platforms, ERPs and bespoke web applications.",
+    to: "/services/custom-software",
+  },
+  {
+    title: "Brand Identity",
+    desc: "Distinctive visual identities, typography and brand guidelines.",
+    to: "/services/brand-identity",
+  },
+  {
+    title: "Cloud & DevOps",
+    desc: "Zero-downtime AWS cloud migrations, Docker and CI/CD pipelines.",
+    to: "/services/cloud-devops",
+  },
+  {
+    title: "Web & Mobile Apps",
+    desc: "High-craft web platforms and native-grade mobile applications.",
+    to: "/services",
+  },
+];
+
+const ABOUT_MENU = [
+  {
+    title: "About us",
+    desc: "Over 23 years of digital craft, strategy and engineering.",
+    to: "/about",
+  },
+  {
+    title: "Meet the Team",
+    desc: "The co-founders, designers and engineers behind Firevy.",
+    to: "/company/our-team",
+  },
+  {
+    title: "Culture",
+    desc: "How we collaborate, learn and celebrate milestones together.",
+    to: "/company/events-activities",
+  },
+  {
+    title: "Testimonials",
+    desc: "What ambitious startups and enterprise partners say about us.",
+    to: "/company/testimonials",
+  },
+];
+
+export default function Header({ isDark = false, onToggleTheme }) {
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const { pathname } = useLocation();
+
+  const lastYRef = useRef(0);
+  const mobileRef = useRef(false);
+  const dropdownRef = useRef(null);
+  mobileRef.current = mobileOpen;
+
+  useEffect(() => {
+    lastYRef.current = window.scrollY || 0;
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      const prev = lastYRef.current;
+
+      setScrolled(y > 24);
+
+      if (mobileRef.current || openDropdown || y <= 240) {
+        setHidden(false);
+      } else if (y > prev + 6) {
+        setHidden(true);
+      } else if (y < prev - 6) {
+        setHidden(false);
+      }
+
+      lastYRef.current = y;
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [openDropdown]);
+
+  useEffect(() => {
+    setOpenDropdown(null);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const closeAll = () => {
+    setOpenDropdown(null);
+    setMobileOpen(false);
+  };
+
+  return (
+    <>
+      <header
+        className={`mbs-header ${scrolled ? "is-scrolled" : ""} ${
+          hidden ? "is-hidden" : ""
+        } ${mobileOpen ? "is-mobile-open" : ""}`}
+      >
+        <div className="mbs-header-shell">
+          <div className="mbs-header-bar">
+            {/* LEFT: BRAND WORDMARK */}
+            <div className="mbs-header-brand" onClick={closeAll}>
+              <Logo theme={isDark ? "dark" : "light"} />
+            </div>
+
+            {/* CENTER: DESKTOP NAVIGATION */}
+            <nav
+              className="mbs-desktop-nav"
+              aria-label="Main navigation"
+              ref={dropdownRef}
+            >
+              {/* SERVICES + 13 BADGE + MEGA-DROPDOWN */}
+              <div
+                className={`mbs-nav-item ${
+                  openDropdown === "services" ? "is-open" : ""
+                }`}
+                onMouseEnter={() => setOpenDropdown("services")}
+                onMouseLeave={() => setOpenDropdown(null)}
+              >
+                <Link
+                  to="/services"
+                  className={`mbs-nav-link ${
+                    pathname.startsWith("/services") ? "is-active" : ""
+                  }`}
+                  onClick={closeAll}
+                >
+                  <span className="mbs-link">Services</span>
+                  <span className="mbs-nav-badge" aria-label="13 capabilities">
+                    13
+                  </span>
+                </Link>
+
+                <div className="mbs-mega-dropdown">
+                  <span className="mbs-mega-pointer" aria-hidden="true" />
+                  <div className="mbs-mega-grid">
+                    <div className="mbs-mega-list">
+                      {SERVICES_MENU.map((item) => (
+                        <Link
+                          key={item.title}
+                          to={item.to}
+                          className="mbs-mega-row"
+                          onClick={closeAll}
+                        >
+                          <div className="mbs-mega-row-text">
+                            <strong>{item.title}</strong>
+                            <span>{item.desc}</span>
+                          </div>
+                          <span className="mbs-mega-arrow" aria-hidden="true">
+                            <ArrowUpRight size={16} />
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+
+                    <Link
+                      to="/services"
+                      className="mbs-mega-feature"
+                      onClick={closeAll}
+                    >
+                      <img src={teamPhoto} alt="Firevy studio team" />
+                      <div className="mbs-mega-feature-scrim" />
+                      <div className="mbs-mega-feature-body">
+                        <span className="mbs-eyebrow-light">
+                          <i />
+                          Explore
+                        </span>
+                        <strong>View all Services</strong>
+                        <span className="mbs-mega-feature-arrow">
+                          <ArrowUpRight size={16} />
+                        </span>
+                      </div>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* WORK */}
+              <div className="mbs-nav-item">
+                <Link
+                  to="/portfolio"
+                  className={`mbs-nav-link ${
+                    pathname.startsWith("/portfolio") ||
+                    pathname.startsWith("/work")
+                      ? "is-active"
+                      : ""
+                  }`}
+                  onClick={closeAll}
+                >
+                  <span className="mbs-link">Work</span>
+                </Link>
+              </div>
+
+              {/* ABOUT + MEGA-DROPDOWN */}
+              <div
+                className={`mbs-nav-item ${
+                  openDropdown === "about" ? "is-open" : ""
+                }`}
+                onMouseEnter={() => setOpenDropdown("about")}
+                onMouseLeave={() => setOpenDropdown(null)}
+              >
+                <Link
+                  to="/about"
+                  className={`mbs-nav-link ${
+                    pathname.startsWith("/about") ||
+                    pathname.startsWith("/company")
+                      ? "is-active"
+                      : ""
+                  }`}
+                  onClick={closeAll}
+                >
+                  <span className="mbs-link">About</span>
+                </Link>
+
+                <div className="mbs-mega-dropdown mbs-mega-center">
+                  <span className="mbs-mega-pointer" aria-hidden="true" />
+                  <div className="mbs-mega-grid">
+                    <div className="mbs-mega-list">
+                      {ABOUT_MENU.map((item) => (
+                        <Link
+                          key={item.title}
+                          to={item.to}
+                          className="mbs-mega-row"
+                          onClick={closeAll}
+                        >
+                          <div className="mbs-mega-row-text">
+                            <strong>{item.title}</strong>
+                            <span>{item.desc}</span>
+                          </div>
+                          <span className="mbs-mega-arrow" aria-hidden="true">
+                            <ArrowUpRight size={16} />
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+
+                    <Link
+                      to="/company/about-firevy"
+                      className="mbs-mega-feature"
+                      onClick={closeAll}
+                    >
+                      <img src={culturePhoto} alt="Firevy studio culture" />
+                      <div className="mbs-mega-feature-scrim" />
+                      <div className="mbs-mega-feature-body">
+                        <span className="mbs-eyebrow-light">
+                          <i />
+                          Studio
+                        </span>
+                        <strong>Inside Firevy.Co</strong>
+                        <span className="mbs-mega-feature-arrow">
+                          <ArrowUpRight size={16} />
+                        </span>
+                      </div>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* BLOG */}
+              <div className="mbs-nav-item">
+                <Link
+                  to="/resources"
+                  className={`mbs-nav-link ${
+                    pathname.startsWith("/resources") ? "is-active" : ""
+                  }`}
+                  onClick={closeAll}
+                >
+                  <span className="mbs-link">Blog</span>
+                </Link>
+              </div>
+
+              {/* CONTACT */}
+              <div className="mbs-nav-item">
+                <Link
+                  to="/contact"
+                  className={`mbs-nav-link ${
+                    pathname.startsWith("/contact") ? "is-active" : ""
+                  }`}
+                  onClick={closeAll}
+                >
+                  <span className="mbs-link">Contact</span>
+                </Link>
+              </div>
+            </nav>
+
+            {/* RIGHT: THEME TOGGLE + GOOEY CTA + MOBILE TRIGGER */}
+            <div className="mbs-header-actions">
+              <button
+                type="button"
+                className="mbs-theme-btn"
+                onClick={onToggleTheme}
+                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+                title={isDark ? "Light mode" : "Dark mode"}
+              >
+                {isDark ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
+
+              <div className="mbs-header-cta">
+                <GooeyButton to="/contact" variant="lime" onClick={closeAll}>
+                  Start a project
+                </GooeyButton>
+              </div>
+
+              <button
+                type="button"
+                className="mbs-mobile-trigger"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileOpen}
+              >
+                <span>{mobileOpen ? "Close" : "Menu"}</span>
+                {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* MOBILE FULL-WIDTH SLIDE-DOWN MENU */}
+        <div className={`mbs-mobile-drawer ${mobileOpen ? "is-open" : ""}`}>
+          <div className="mbs-mobile-inner">
+            <div className="mbs-mobile-eyebrow">
+              <span className="mbs-dot" aria-hidden="true" />
+              Have a look around...
+            </div>
+
+            <div className="mbs-mobile-links">
+              <Link to="/services" onClick={closeAll}>
+                Services <span className="mbs-mobile-badge">13</span>
+              </Link>
+              <Link to="/portfolio" onClick={closeAll}>
+                Work
+              </Link>
+              <Link to="/about" onClick={closeAll}>
+                About
+              </Link>
+              <Link to="/resources" onClick={closeAll}>
+                Blog
+              </Link>
+              <Link to="/contact" onClick={closeAll}>
+                Contact
+              </Link>
+            </div>
+
+            <div className="mbs-mobile-cta-wrap">
+              <GooeyButton to="/contact" variant="lime" onClick={closeAll}>
+                Start a project
+              </GooeyButton>
+            </div>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}

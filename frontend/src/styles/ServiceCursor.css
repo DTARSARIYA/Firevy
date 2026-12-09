@@ -1,0 +1,48 @@
+/* =========================================
+   SERVICES — ARROW CURSOR
+   MadeByShape-style: the native cursor is hidden over the services content
+   and a blue arrow bubble follows the pointer instead.
+   ========================================= */
+
+.svc-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  will-change: transform;
+}
+
+.svc-cursor-bubble {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: var(--blue, #1768d5);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(23, 104, 213, 0.32);
+}
+
+.svc-cursor-bubble svg {
+  display: block;
+}
+
+/* Hide the native arrow only while the services content is hovered. */
+@media (pointer: fine) {
+  html.svc-hide-cursor,
+  html.svc-hide-cursor body,
+  html.svc-hide-cursor body * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-cursor {
+    display: none;
+  }
+}
