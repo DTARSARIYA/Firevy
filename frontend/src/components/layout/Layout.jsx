@@ -62,10 +62,13 @@ export default function Layout() {
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      syncTouch: true,
+      wheelMultiplier: 1,
       touchMultiplier: 1.5,
+      anchors: true,
     });
 
     window.__lenis = lenis;
@@ -75,7 +78,13 @@ export default function Layout() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    const resizeObserver = new ResizeObserver(() => {
+      lenis.resize();
+    });
+    resizeObserver.observe(document.body);
+
     return () => {
+      resizeObserver.disconnect();
       gsap.ticker.remove(tick);
       lenis.destroy();
       if (window.__lenis === lenis) {

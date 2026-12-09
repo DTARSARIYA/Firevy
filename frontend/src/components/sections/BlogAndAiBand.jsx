@@ -12,17 +12,19 @@ import kreniImg from "../../assets/about/Kreni.jpg";
 import teamImg from "../../assets/about/team.jpeg";
 import cultureImg from "../../assets/about/our_culture.JPG";
 import officeImg from "../../assets/studio-office.jpg";
+import blogWireframesImg from "../../assets/landing/blog-wireframes.jpg";
+import blogTeamworkImg from "../../assets/landing/blog-teamwork.jpg";
 
 const BLOG_MEDIA = [
   { image: teamImg, avatar: tushilImg, author: "Tushil Mayani" },
   { image: cultureImg, avatar: yashImg, author: "Yash Mayani" },
   {
-    image: "/images/portfolio/data-analytics-website.png",
+    image: blogWireframesImg,
     avatar: sahajImg,
     author: "Sahaj Maniya",
   },
   {
-    image: "/images/portfolio/team-collaboration-app.png",
+    image: blogTeamworkImg,
     avatar: purviImg,
     author: "Purvi Pipaliya",
   },

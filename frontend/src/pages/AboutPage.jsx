@@ -243,7 +243,7 @@ export default function AboutPage({ compactTop = false }) {
               <h2>Multiple personalities, No egos.</h2>
             </div>
 
-            <div className="mbs-ab-team-track" data-lenis-prevent>
+            <div className="mbs-ab-team-track">
               {teamMembers.map((member, index) => (
                 <TeamPortraitCard
                   key={member.id}

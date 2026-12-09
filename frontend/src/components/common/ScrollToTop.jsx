@@ -22,6 +22,7 @@ export default function ScrollToTop() {
       }
     }
     if (lenis) {
+      lenis.resize();
       lenis.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
