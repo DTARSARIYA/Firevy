@@ -72,7 +72,7 @@ export default function Header({ isDark = false, onToggleTheme }) {
 
   mobileRef.current = mobileOpen;
 
-  // Scroll and header visibility
+  // Header scroll behavior
   useEffect(() => {
     lastYRef.current = window.scrollY || 0;
 
@@ -95,7 +95,9 @@ export default function Header({ isDark = false, onToggleTheme }) {
 
     onScroll();
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -108,18 +110,16 @@ export default function Header({ isDark = false, onToggleTheme }) {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Prevent background scrolling on mobile
+  // Lock background scrolling when mobile menu opens
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-<<<<<<< HEAD
+
     if (mobileOpen) {
       window.__lenis?.stop();
     } else {
       window.__lenis?.start();
     }
-=======
 
->>>>>>> d455b4c50e836fb64a69bb04f7cfff95c08702ca
     return () => {
       document.body.style.overflow = "";
       window.__lenis?.start();
@@ -132,12 +132,14 @@ export default function Header({ isDark = false, onToggleTheme }) {
   };
 
   const toggleDropdown = (menu) => {
-    setOpenDropdown((current) => (current === menu ? null : menu));
+    setOpenDropdown((current) =>
+      current === menu ? null : menu
+    );
   };
 
   return (
     <>
-      {/* BACKGROUND BLUR OVERLAY */}
+      {/* BACKGROUND OVERLAY */}
       {openDropdown && (
         <div
           className="mbs-page-backdrop"
@@ -146,10 +148,13 @@ export default function Header({ isDark = false, onToggleTheme }) {
         />
       )}
 
+      {/* HEADER */}
       <header
-        className={`mbs-header ${scrolled ? "is-scrolled" : ""} ${
-          hidden ? "is-hidden" : ""
-        } ${mobileOpen ? "is-mobile-open" : ""} ${
+        className={`mbs-header ${
+          scrolled ? "is-scrolled" : ""
+        } ${hidden ? "is-hidden" : ""} ${
+          mobileOpen ? "is-mobile-open" : ""
+        } ${
           openDropdown ? "has-dropdown-open" : ""
         }`}
       >
@@ -157,25 +162,37 @@ export default function Header({ isDark = false, onToggleTheme }) {
           <div className="mbs-header-bar">
 
             {/* LOGO */}
-            <div className="mbs-header-brand" onClick={closeAll}>
+            <div
+              className="mbs-header-brand"
+              onClick={closeAll}
+            >
               <Logo theme={isDark ? "dark" : "light"} />
             </div>
 
             {/* DESKTOP NAVIGATION */}
-            <nav className="mbs-desktop-nav" aria-label="Main navigation">
+            <nav
+              className="mbs-desktop-nav"
+              aria-label="Main navigation"
+            >
 
               {/* SERVICES */}
               <div
                 className={`mbs-nav-item ${
                   openDropdown === "services" ? "is-open" : ""
                 }`}
-                onMouseEnter={() => setOpenDropdown("services")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseEnter={() =>
+                  setOpenDropdown("services")
+                }
+                onMouseLeave={() =>
+                  setOpenDropdown(null)
+                }
               >
                 <Link
                   to="/services"
                   className={`mbs-nav-link ${
-                    pathname.startsWith("/services") ? "is-active" : ""
+                    pathname.startsWith("/services")
+                      ? "is-active"
+                      : ""
                   }`}
                   onClick={closeAll}
                   aria-haspopup="true"
@@ -214,7 +231,10 @@ export default function Header({ isDark = false, onToggleTheme }) {
                       className="mbs-mega-feature"
                       onClick={closeAll}
                     >
-                      <img src={teamPhoto} alt="Firevy studio team" />
+                      <img
+                        src={teamPhoto}
+                        alt="Firevy studio team"
+                      />
 
                       <div className="mbs-mega-feature-scrim" />
 
@@ -256,8 +276,12 @@ export default function Header({ isDark = false, onToggleTheme }) {
                 className={`mbs-nav-item ${
                   openDropdown === "about" ? "is-open" : ""
                 }`}
-                onMouseEnter={() => setOpenDropdown("about")}
-                onMouseLeave={() => setOpenDropdown(null)}
+                onMouseEnter={() =>
+                  setOpenDropdown("about")
+                }
+                onMouseLeave={() =>
+                  setOpenDropdown(null)
+                }
               >
                 <Link
                   to="/about"
@@ -332,7 +356,9 @@ export default function Header({ isDark = false, onToggleTheme }) {
                 <Link
                   to="/resources"
                   className={`mbs-nav-link ${
-                    pathname.startsWith("/resources") ? "is-active" : ""
+                    pathname.startsWith("/resources")
+                      ? "is-active"
+                      : ""
                   }`}
                   onClick={closeAll}
                 >
@@ -345,7 +371,9 @@ export default function Header({ isDark = false, onToggleTheme }) {
                 <Link
                   to="/contact"
                   className={`mbs-nav-link ${
-                    pathname.startsWith("/contact") ? "is-active" : ""
+                    pathname.startsWith("/contact")
+                      ? "is-active"
+                      : ""
                   }`}
                   onClick={closeAll}
                 >
@@ -356,18 +384,27 @@ export default function Header({ isDark = false, onToggleTheme }) {
 
             {/* HEADER ACTIONS */}
             <div className="mbs-header-actions">
+
+              {/* THEME BUTTON */}
               <button
                 type="button"
                 className="mbs-theme-btn"
                 onClick={onToggleTheme}
                 aria-label={
-                  isDark ? "Switch to light mode" : "Switch to dark mode"
+                  isDark
+                    ? "Switch to light mode"
+                    : "Switch to dark mode"
                 }
                 title={isDark ? "Light mode" : "Dark mode"}
               >
-                {isDark ? <Sun size={16} /> : <Moon size={16} />}
+                {isDark ? (
+                  <Sun size={16} />
+                ) : (
+                  <Moon size={16} />
+                )}
               </button>
 
+              {/* DESKTOP CTA */}
               <div className="mbs-header-cta">
                 <GooeyButton
                   to="/contact"
@@ -386,27 +423,34 @@ export default function Header({ isDark = false, onToggleTheme }) {
                   setMobileOpen((prev) => !prev);
                   setOpenDropdown(null);
                 }}
-                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-label={
+                  mobileOpen ? "Close menu" : "Open menu"
+                }
                 aria-expanded={mobileOpen}
               >
-                <span>{mobileOpen ? "Close" : "Menu"}</span>
-                {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+                <span>
+                  {mobileOpen ? "Close" : "Menu"}
+                </span>
+
+                {mobileOpen ? (
+                  <X size={16} />
+                ) : (
+                  <Menu size={16} />
+                )}
               </button>
             </div>
           </div>
         </div>
 
-<<<<<<< HEAD
         {/* MOBILE FULL-WIDTH SLIDE-DOWN MENU */}
         <div
-          className={`mbs-mobile-drawer ${mobileOpen ? "is-open" : ""}`}
+          className={`mbs-mobile-drawer ${
+            mobileOpen ? "is-open" : ""
+          }`}
           data-lenis-prevent
         >
-=======
-        {/* MOBILE DRAWER */}
-        <div className={`mbs-mobile-drawer ${mobileOpen ? "is-open" : ""}`}>
->>>>>>> d455b4c50e836fb64a69bb04f7cfff95c08702ca
           <div className="mbs-mobile-inner">
+
             <div className="mbs-mobile-eyebrow">
               <span className="mbs-dot" />
               Have a look around...
@@ -414,7 +458,8 @@ export default function Header({ isDark = false, onToggleTheme }) {
 
             <div className="mbs-mobile-links">
               <Link to="/services" onClick={closeAll}>
-                Services <span className="mbs-mobile-badge">13</span>
+                Services
+                <span className="mbs-mobile-badge">13</span>
               </Link>
 
               <Link to="/portfolio" onClick={closeAll}>
@@ -443,6 +488,7 @@ export default function Header({ isDark = false, onToggleTheme }) {
                 Start a project
               </GooeyButton>
             </div>
+
           </div>
         </div>
       </header>
