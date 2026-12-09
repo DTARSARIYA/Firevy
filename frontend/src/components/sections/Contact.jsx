@@ -4,29 +4,51 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import {
   ArrowDown,
-  ArrowRight,
+  ArrowDownRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
   Github,
   Instagram,
   Linkedin,
   Mail,
   MapPin,
+  Pause,
+  Play,
 } from "lucide-react";
 import { faqs } from "../../data/faqs";
-import SectionHead from "../common/SectionHead";
-import { services } from "../../data/services";
-import "../../styles/AboutPage.css";
+import { GooeyButton } from "../common/ShapePrimitives";
+import "../../styles/ContactPage.css";
 
 gsap.registerPlugin(SplitText);
 
+const HEAR_ABOUT_OPTIONS = [
+  "Google Search",
+  "Instagram",
+  "LinkedIn",
+  "Referral / Word of mouth",
+  "Clutch / Design Directory",
+  "Other",
+];
+
 /**
- * Contact and project enquiry form section with submission confirmation state.
+ * Contact and project enquiry page section matching the MadeByShape layout.
  */
 export default function Contact() {
   const [sent, setSent] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
+  const [isPlaying, setIsPlaying] = useState(false);
   const sectionRef = useRef(null);
+  const videoRef = useRef(null);
+
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    source: "",
+    message: "",
+    newsletter: false,
+  });
 
   useLayoutEffect(() => {
     if (!sectionRef.current) return undefined;
@@ -40,13 +62,11 @@ export default function Contact() {
       if (!sectionRef.current) return;
       ctx = gsap.context(() => {
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-        const label = sectionRef.current.querySelector(
-          ".contact-hero .ab-label",
-        );
-        if (label) tl.from(label, { y: 18, opacity: 0, duration: 0.6 }, 0);
+        const label = sectionRef.current.querySelector(".mbs-contact-eyebrow");
+        if (label) tl.from(label, { y: 16, opacity: 0, duration: 0.55 }, 0);
 
         const lines = gsap.utils.toArray(
-          ".contact-hero .ab-hero-line",
+          ".mbs-contact-title-text",
           sectionRef.current,
         );
         if (lines.length) {
@@ -57,8 +77,8 @@ export default function Contact() {
           splits.push(split);
           tl.from(
             split.chars,
-            { yPercent: 115, opacity: 0, duration: 0.8, stagger: 0.015 },
-            0.08,
+            { yPercent: 115, opacity: 0, duration: 0.75, stagger: 0.014 },
+            0.06,
           );
         }
       }, sectionRef);
@@ -69,171 +89,228 @@ export default function Contact() {
       if (ctx) ctx.revert();
     };
   }, []);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    service: "",
-    message: "",
-  });
 
-  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const update = (e) => {
+    const { name, value, type, checked } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
   const submit = (e) => {
     e.preventDefault();
     setSent(true);
   };
 
   return (
-    <section className="section contact-section" id="contact" ref={sectionRef}>
-      <div className="container">
-        <div className="contact-hero">
-          <div className="ab-label" style={{ color: "#000" }}>
-            <span
-              className="ab-dot"
-              style={{ background: "#000" }}
-              aria-hidden="true"
-            />
-            LET&apos;S TALK
+    <section
+      className="mbs-contact-page"
+      id="contact"
+      ref={sectionRef}
+    >
+      <div className="mbs-container">
+        {/* HERO ROW */}
+        <div className="mbs-contact-hero">
+          <div className="mbs-contact-hero-left">
+            <div className="mbs-contact-eyebrow">
+              <span className="mbs-contact-eyebrow-dot" aria-hidden="true" />
+              <span>Contact</span>
+            </div>
+
+            <h1 className="mbs-contact-title">
+              <span className="mbs-contact-title-line mbs-contact-title-line--indented mbs-contact-title-text">
+                It&apos;s nice to
+              </span>
+              <span className="mbs-contact-title-line mbs-contact-title-line--bottom">
+                <span className="mbs-contact-title-text">meet ya</span>
+                <a
+                  href="#contact-form"
+                  className="mbs-contact-arrow-badge"
+                  aria-label="Jump to project enquiry form"
+                >
+                  <ArrowDownRight aria-hidden="true" />
+                </a>
+              </span>
+            </h1>
           </div>
-          <h1 className="ab-hero-title">
-            <span className="ab-hero-line ab-hero-line--blue">
-              Have an idea?
-            </span>
-            <span className="ab-hero-line">
-              Let&apos;s make it real.
-              <a
-                href="#contact-content"
-                className="contact-hero-arrow"
-                aria-label="Jump to project enquiry form"
-              >
-                <ArrowUpRight size={24} />
-              </a>
-            </span>
-          </h1>
+
+          <div className="mbs-contact-media-card">
+            {isPlaying ? (
+              <video
+                ref={videoRef}
+                className="mbs-contact-media-video"
+                src="/videos/showreel.mp4"
+                autoPlay
+                loop
+                playsInline
+                onEnded={() => setIsPlaying(false)}
+              />
+            ) : (
+              <img
+                className="mbs-contact-media-video"
+                src="/images/our_culture.JPG"
+                alt="Firevy studio culture"
+              />
+            )}
+            <button
+              type="button"
+              className="mbs-contact-media-play"
+              onClick={() => setIsPlaying((prev) => !prev)}
+              aria-label={isPlaying ? "Pause studio video" : "Play studio video"}
+            >
+              {isPlaying ? (
+                <Pause size={15} fill="currentColor" />
+              ) : (
+                <Play size={15} fill="currentColor" style={{ marginLeft: 2 }} />
+              )}
+            </button>
+          </div>
         </div>
 
-        <div className="contact-grid" id="contact-content">
-          <div className="contact-copy">
-            <p className="contact-lead">
-              Tell us what you&apos;re thinking. We&apos;ll help you work out a
-              practical next step.
+        {/* TWO-COLUMN CONTACT CONTENT */}
+        <div className="mbs-contact-grid" id="contact-content">
+          <div className="mbs-contact-intro">
+            <p className="mbs-contact-lead">
+              For general enquiries, please fill out the form to get in touch.
+              Alternatively, if you want to explore our capabilities first —
+              head over to our services page for a closer look at how we work.
             </p>
 
-            <div className="contact-details-list">
-              <div className="contact-detail">
-                <span>
-                  <Mail size={18} />
-                </span>
-                <div>
-                  <small>EMAIL US</small>
-                  <a href="mailto:contact@firevy.co">contact@firevy.co</a>
-                </div>
-              </div>
-              <div className="contact-detail">
-                <span>
-                  <MapPin size={18} />
-                </span>
-                <div>
-                  <small>WORKING WITH TEAMS</small>
-                  <b>
-                    2nd Floor , Opp. Vishal Nagar Society , Katargam, Surat -
-                    395004
-                  </b>
-                </div>
-              </div>
+            <div className="mbs-contact-alt-cta">
+              <GooeyButton to="/services" variant="lime" icon="arrow">
+                Explore Services
+              </GooeyButton>
+            </div>
+
+            <div className="mbs-contact-hate">
+              <span>Hate contact forms?</span>
+              <a href="mailto:contact@firevy.co">contact@firevy.co</a>
             </div>
           </div>
 
-          <form className="contact-form" id="contact-form" onSubmit={submit}>
-            <div className="form-heading">
-              <span>PROJECT ENQUIRY</span>
-              <span className="form-dot"></span>
-            </div>
+          <div id="contact-form">
             {sent ? (
-              <div className="success-state">
-                <div className="success-icon">
-                  <Check size={25} />
+              <div className="mbs-contact-success">
+                <div className="mbs-contact-success-icon">
+                  <Check size={22} />
                 </div>
                 <h3>Thanks for reaching out.</h3>
                 <p>
-                  Your message is ready. Connect this form to your backend or
-                  email service to receive enquiries.
+                  We&apos;ve received your enquiry and will get back to you
+                  within one working day.
                 </p>
-                <button
+                <GooeyButton
                   type="button"
-                  className="text-link"
+                  variant="dark"
+                  icon="arrow"
                   onClick={() => setSent(false)}
                 >
-                  Send another message <ArrowRight size={16} />
-                </button>
+                  Send another message
+                </GooeyButton>
               </div>
             ) : (
-              <>
-                <div className="form-row">
-                  <label>
-                    <span>Your name</span>
+              <form className="mbs-contact-form" onSubmit={submit}>
+                <div className="mbs-contact-form-row">
+                  <div className="mbs-contact-field">
                     <input
+                      className="mbs-contact-input"
                       name="name"
                       value={form.name}
                       onChange={update}
-                      placeholder="Jane Smith"
+                      placeholder="Name"
+                      aria-label="Name"
                       required
                     />
-                  </label>
-                  <label>
-                    <span>Email address</span>
+                  </div>
+                  <div className="mbs-contact-field">
                     <input
+                      className="mbs-contact-input"
                       name="email"
                       type="email"
                       value={form.email}
                       onChange={update}
-                      placeholder="jane@company.com"
+                      placeholder="Email Address"
+                      aria-label="Email Address"
                       required
                     />
-                  </label>
+                  </div>
                 </div>
-                <label>
-                  <span>What can we help with?</span>
-                  <select
-                    name="service"
-                    value={form.service}
+
+                <div className="mbs-contact-form-row">
+                  <div className="mbs-contact-field">
+                    <input
+                      className="mbs-contact-input"
+                      name="phone"
+                      type="tel"
+                      value={form.phone}
+                      onChange={update}
+                      placeholder="Phone (Optional)"
+                      aria-label="Phone (Optional)"
+                    />
+                  </div>
+                  <div className="mbs-contact-field">
+                    <select
+                      className={`mbs-contact-select${form.source ? "" : " is-placeholder"}`}
+                      name="source"
+                      value={form.source}
+                      onChange={update}
+                      aria-label="How did you hear about Firevy?"
+                    >
+                      <option value="">How did you hear about Firevy?</option>
+                      {HEAR_ABOUT_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      size={16}
+                      className="mbs-contact-select-chevron"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+
+                <textarea
+                  className="mbs-contact-textarea"
+                  name="message"
+                  value={form.message}
+                  onChange={update}
+                  placeholder="Tell us about your project"
+                  aria-label="Tell us about your project"
+                  rows="5"
+                  required
+                />
+
+                <label className="mbs-contact-checkbox-row">
+                  <input
+                    type="checkbox"
+                    className="mbs-contact-checkbox"
+                    name="newsletter"
+                    checked={form.newsletter}
                     onChange={update}
-                    required
-                  >
-                    <option value="">Choose a service</option>
-                    {services.map((service) => (
-                      <option key={service.n}>{service.title}</option>
-                    ))}
-                    <option>Something else</option>
-                  </select>
-                </label>
-                <label>
-                  <span>Tell us a little about your project</span>
-                  <textarea
-                    name="message"
-                    value={form.message}
-                    onChange={update}
-                    placeholder="A few details about your idea, goals or challenge..."
-                    rows="5"
-                    required
                   />
+                  <span>
+                    Subscribe to our newsletter for all the latest Firevy
+                    updates!
+                  </span>
                 </label>
-                <div className="form-footer">
-                  <small className="form-privacy">
-                    We&apos;ll only use these details to respond to your
-                    enquiry.
-                  </small>
-                  <button className="btn form-submit" type="submit">
-                    <span>Send enquiry</span>
-                    <span className="form-submit-icon" aria-hidden="true">
-                      <ArrowUpRight size={17} />
-                    </span>
-                  </button>
-                </div>
-              </>
+
+                <p className="mbs-contact-privacy">
+                  By submitting this form I accept the Privacy Policy of this
+                  site.
+                </p>
+
+                <GooeyButton type="submit" variant="dark" icon="arrow">
+                  Send Message
+                </GooeyButton>
+              </form>
             )}
-          </form>
+          </div>
         </div>
 
+        {/* STUDIO CARD */}
         <div className="studio-card">
           <div className="studio-copy">
             <h2 className="studio-title">Our Creative Studio</h2>
@@ -305,14 +382,11 @@ export default function Contact() {
           </div>
         </div>
 
+        {/* FAQ SECTION */}
         <div className="faq-section" id="faq">
           <div className="faq-copy">
-            <div className="faq-eyebrow" style={{ color: "#000" }}>
-              <span
-                className="faq-eyebrow-dot"
-                style={{ background: "#000" }}
-                aria-hidden="true"
-              />
+            <div className="faq-eyebrow">
+              <span className="faq-eyebrow-dot" aria-hidden="true" />
               <span>ANYTHING ELSE?</span>
             </div>
             <h2 className="faq-title">The answers to your questions.</h2>

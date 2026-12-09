@@ -1,0 +1,397 @@
+/* =========================================
+   CONTACT PAGE — MADEBYSHAPE REFERENCE LAYOUT
+   Uses --mbs-* tokens for light & dark mode
+   ========================================= */
+
+.mbs-contact-page {
+  background: var(--mbs-bg);
+  color: var(--mbs-ink);
+  padding: 120px 0 96px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media (min-width: 1024px) {
+  .mbs-contact-page {
+    padding: 148px 0 112px;
+  }
+}
+
+/* HERO ROW */
+.mbs-contact-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--mbs-border);
+  margin-bottom: 48px;
+}
+
+@media (min-width: 768px) {
+  .mbs-contact-hero {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 56px;
+    margin-bottom: 56px;
+  }
+}
+
+.mbs-contact-hero-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.mbs-contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--mbs-ink);
+  margin-bottom: 12px;
+}
+
+.mbs-contact-eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mbs-ink);
+  flex-shrink: 0;
+}
+
+.mbs-contact-title {
+  margin: 0;
+  font-family: "Oldschool Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(48px, 8.2vw, 118px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--mbs-ink);
+}
+
+.mbs-contact-title-line {
+  display: block;
+}
+
+.mbs-contact-title-line--indented {
+  padding-left: clamp(24px, 10vw, 150px);
+}
+
+.mbs-contact-title-line--bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 1.8vw, 24px);
+}
+
+.mbs-contact-arrow-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(48px, 6.2vw, 84px);
+  height: clamp(48px, 6.2vw, 84px);
+  border-radius: 9999px;
+  background: var(--mbs-lime);
+  color: var(--mbs-lime-ink);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.mbs-contact-arrow-badge:hover {
+  background: var(--mbs-lime-hover);
+  transform: scale(1.06) rotate(8deg);
+}
+
+.mbs-contact-arrow-badge svg {
+  width: clamp(22px, 2.8vw, 36px);
+  height: clamp(22px, 2.8vw, 36px);
+  stroke-width: 1.75;
+}
+
+/* PORTRAIT VIDEO / MEDIA CARD ON RIGHT */
+.mbs-contact-media-card {
+  position: relative;
+  width: 170px;
+  aspect-ratio: 9 / 14;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--mbs-surface);
+  flex-shrink: 0;
+  box-shadow: 0 18px 40px rgba(1, 2, 2, 0.08);
+}
+
+@media (min-width: 1024px) {
+  .mbs-contact-media-card {
+    width: 196px;
+    border-radius: 18px;
+  }
+}
+
+.mbs-contact-media-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mbs-contact-media-play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 0;
+  background: var(--mbs-lime);
+  color: var(--mbs-lime-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(1, 2, 2, 0.18);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.mbs-contact-media-play:hover {
+  transform: scale(1.08);
+  background: var(--mbs-lime-hover);
+}
+
+/* TWO-COLUMN FORM SECTION */
+.mbs-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .mbs-contact-grid {
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 72px;
+  }
+}
+
+.mbs-contact-intro {
+  max-width: 340px;
+}
+
+.mbs-contact-lead {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--mbs-subink);
+  font-weight: 400;
+}
+
+.mbs-contact-alt-cta {
+  margin-bottom: 24px;
+}
+
+.mbs-contact-hate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mbs-contact-hate span {
+  color: var(--mbs-muted);
+}
+
+.mbs-contact-hate a {
+  color: var(--mbs-ink);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.mbs-contact-hate a:hover {
+  border-bottom-color: var(--mbs-ink);
+}
+
+/* BORDERLESS CLEAN FORM */
+.mbs-contact-form {
+  width: 100%;
+}
+
+.mbs-contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 640px) {
+  .mbs-contact-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mbs-contact-field {
+  position: relative;
+}
+
+.mbs-contact-input,
+.mbs-contact-select,
+.mbs-contact-textarea {
+  width: 100%;
+  border: 1px solid var(--mbs-border);
+  border-radius: 10px;
+  background: var(--mbs-surface);
+  color: var(--mbs-ink);
+  font-family: "Oldschool Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.mbs-contact-input::placeholder,
+.mbs-contact-textarea::placeholder {
+  color: var(--mbs-muted);
+}
+
+.mbs-contact-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.mbs-contact-select.is-placeholder {
+  color: var(--mbs-muted);
+}
+
+.mbs-contact-select-chevron {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mbs-muted);
+  pointer-events: none;
+}
+
+.mbs-contact-textarea {
+  min-height: 150px;
+  resize: vertical;
+  margin-bottom: 16px;
+}
+
+.mbs-contact-input:hover,
+.mbs-contact-select:hover,
+.mbs-contact-textarea:hover {
+  border-color: var(--mbs-muted);
+}
+
+.mbs-contact-input:focus,
+.mbs-contact-select:focus,
+.mbs-contact-textarea:focus {
+  background: var(--mbs-bg);
+  border-color: var(--mbs-ink);
+  box-shadow: 0 0 0 3px rgba(208, 255, 113, 0.35);
+}
+
+.mbs-contact-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mbs-subink);
+  cursor: pointer;
+  margin-bottom: 14px;
+  user-select: none;
+}
+
+.mbs-contact-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--mbs-border);
+  accent-color: var(--mbs-ink);
+  cursor: pointer;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.mbs-contact-privacy {
+  margin: 0 0 22px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mbs-muted);
+}
+
+/* SUBMITTED SUCCESS STATE */
+.mbs-contact-success {
+  padding: 36px 28px;
+  border-radius: 16px;
+  background: var(--mbs-surface);
+  border: 1px solid var(--mbs-border);
+}
+
+.mbs-contact-success-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: var(--mbs-lime);
+  color: var(--mbs-lime-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.mbs-contact-success h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--mbs-ink);
+}
+
+.mbs-contact-success p {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--mbs-subink);
+}
+
+/* DARK MODE SUPPORT FOR STUDIO & FAQ BELOW */
+html.dark .mbs-contact-page .studio-card {
+  background: var(--mbs-surface);
+  border-color: var(--mbs-border);
+}
+
+html.dark .mbs-contact-page .studio-title,
+html.dark .mbs-contact-page .studio-address strong,
+html.dark .mbs-contact-page .faq-title,
+html.dark .mbs-contact-page .faq-question {
+  color: var(--mbs-ink);
+}
+
+html.dark .mbs-contact-page .studio-desc,
+html.dark .mbs-contact-page .faq-desc,
+html.dark .mbs-contact-page .faq-panel-inner p,
+html.dark .mbs-contact-page .faq-panel-inner li {
+  color: var(--mbs-subink);
+}
+
+html.dark .mbs-contact-page .faq-eyebrow {
+  color: var(--mbs-ink) !important;
+}
+
+html.dark .mbs-contact-page .faq-eyebrow-dot {
+  background: var(--mbs-ink) !important;
+}
+
+html.dark .mbs-contact-page .faq-item {
+  border-color: var(--mbs-border);
+}
