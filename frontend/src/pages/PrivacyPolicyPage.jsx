@@ -204,7 +204,7 @@ export default function PrivacyPolicyPage() {
             <p>
               Email: <a href="mailto:contact@firevy.co">contact@firevy.co</a>
               <br />
-              Phone: <a href="tel:+919429709662">+91-942-970-9662</a>
+              Phone: <a href="tel:+917069370629">+91-706-937-0629</a>
               <br />
               Address: 2nd Floor , Opp. Vishal Nagar Society , Katargam, Surat -
               395004.
