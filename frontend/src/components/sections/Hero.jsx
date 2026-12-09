@@ -430,20 +430,27 @@ export default function Hero() {
                   </div>
 
                   <div className="mbs-service-rows">
-                    {EXPERTISE_ROWS.map((row) => (
-                      <Link key={row.title} to={row.to} className="mbs-service-row">
-                        <div className="mbs-service-row-left">
-                          <div className="mbs-service-thumb" aria-hidden="true">
-                            <img src={row.image} alt="" loading="lazy" />
-                          </div>
-                          <span className="mbs-service-title">{row.title}</span>
-                        </div>
-                        <span className="mbs-service-arrow" aria-hidden="true">
-                          <ArrowUpRight size={20} />
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
+  {EXPERTISE_ROWS.map((row) => (
+    <Link
+      key={row.title}
+      to={row.to}
+      className="mbs-service-row"
+      data-cursor="yellow"
+    >
+      <div className="mbs-service-row-left">
+        <div className="mbs-service-thumb" aria-hidden="true">
+          <img src={row.image} alt="" loading="lazy" />
+        </div>
+
+        <span className="mbs-service-title">{row.title}</span>
+      </div>
+
+      <span className="mbs-service-arrow" aria-hidden="true">
+        <ArrowUpRight size={20} />
+      </span>
+    </Link>
+  ))}
+</div>
                 </div>
               </div>
             </div>
