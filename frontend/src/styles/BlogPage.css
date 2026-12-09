@@ -1496,3 +1496,114 @@ html.dark .mbs-blogpage .mbs-blog-filters.mbs-editorial-filters {
     row-gap: 14px;
   }
 }
+
+/* =========================================
+   BLOG CATEGORY NAV — SAME ALIGNMENT AS OUR WORK
+========================================= */
+
+.mbs-blog-toolbar.mbs-editorial-toolbar {
+  display: block !important;
+  position: relative;
+  margin-top: 150px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* The Blog — left side */
+.mbs-blog-toolbar .mbs-blog-label {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+/* Categories — natural wrapping */
+.mbs-blog-filters.mbs-editorial-filters {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 8px 46px;
+}
+
+/* First category starts after The Blog label */
+.mbs-blog-filters.mbs-editorial-filters
+.mbs-editorial-category:first-child {
+  margin-left: 240px;
+}
+
+/* Category text */
+.mbs-editorial-category {
+  color: #777 !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  line-height: 1.12;
+  transition: color 0.25s ease;
+}
+
+.mbs-editorial-category:hover,
+.mbs-editorial-category.is-active {
+  color: #fff !important;
+}
+
+.mbs-editorial-category-name {
+  font-size: clamp(32px, 4.1vw, 54px);
+  font-weight: 400;
+  letter-spacing: -2.8px;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.mbs-editorial-count {
+  color: #777 !important;
+  font-size: 14px;
+}
+
+.mbs-editorial-category.is-active .mbs-editorial-count {
+  color: #aaa !important;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .mbs-blog-toolbar.mbs-editorial-toolbar {
+    margin-top: 120px !important;
+  }
+
+  .mbs-blog-toolbar .mbs-blog-label {
+    position: static;
+    margin-bottom: 20px;
+  }
+
+  .mbs-blog-filters.mbs-editorial-filters
+  .mbs-editorial-category:first-child {
+    margin-left: 0;
+  }
+
+  .mbs-blog-filters.mbs-editorial-filters {
+    gap: 14px 30px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .mbs-blog-toolbar.mbs-editorial-toolbar {
+    margin-top: 95px !important;
+  }
+
+  .mbs-editorial-category-name {
+    font-size: 29px;
+    letter-spacing: -1.5px;
+  }
+
+  .mbs-blog-filters.mbs-editorial-filters {
+    gap: 14px 20px;
+  }
+}
