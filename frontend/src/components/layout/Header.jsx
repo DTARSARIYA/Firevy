@@ -113,13 +113,11 @@ export default function Header({ isDark = false, onToggleTheme }) {
   // Lock background scrolling when mobile menu opens
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-
     if (mobileOpen) {
       window.__lenis?.stop();
     } else {
       window.__lenis?.start();
     }
-
     return () => {
       document.body.style.overflow = "";
       window.__lenis?.start();
@@ -199,7 +197,6 @@ export default function Header({ isDark = false, onToggleTheme }) {
                   aria-expanded={openDropdown === "services"}
                 >
                   <span className="mbs-link">Services</span>
-                  <span className="mbs-nav-badge">13</span>
                 </Link>
 
                 <div className="mbs-mega-dropdown">
@@ -356,8 +353,8 @@ export default function Header({ isDark = false, onToggleTheme }) {
                 <Link
                   to="/resources"
                   className={`mbs-nav-link ${
-                    pathname.startsWith("/resources")
-                      ? "is-active"
+pathname.startsWith("/resources") ||
+pathname.startsWith("/blog")                      ? "is-active"
                       : ""
                   }`}
                   onClick={closeAll}
@@ -459,7 +456,6 @@ export default function Header({ isDark = false, onToggleTheme }) {
             <div className="mbs-mobile-links">
               <Link to="/services" onClick={closeAll}>
                 Services
-                <span className="mbs-mobile-badge">13</span>
               </Link>
 
               <Link to="/portfolio" onClick={closeAll}>
