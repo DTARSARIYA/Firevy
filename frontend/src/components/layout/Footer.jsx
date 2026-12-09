@@ -322,7 +322,7 @@ export default function Footer() {
               />
             </Link>
 
-           
+            
           </div>
 
           <div className="mbs-footer-bottom-right">
