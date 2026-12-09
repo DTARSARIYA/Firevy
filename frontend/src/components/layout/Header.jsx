@@ -369,7 +369,7 @@ export default function Header({ isDark = false, onToggleTheme }) {
               {/* CONTACT */}
               <div className="mbs-nav-item">
                 <Link
-                  to="/contact"
+                  to="/project-planner"
                   className={`mbs-nav-link ${
                     pathname.startsWith("/contact")
                       ? "is-active"
@@ -407,7 +407,7 @@ export default function Header({ isDark = false, onToggleTheme }) {
               {/* DESKTOP CTA */}
               <div className="mbs-header-cta">
                 <GooeyButton
-                  to="/contact"
+                  to="/project-planner"
                   variant="lime"
                   onClick={closeAll}
                 >
@@ -474,14 +474,14 @@ export default function Header({ isDark = false, onToggleTheme }) {
                 Blog
               </Link>
 
-              <Link to="/contact" onClick={closeAll}>
+              <Link to="/project-planner" onClick={closeAll}>
                 Contact
               </Link>
             </div>
 
             <div className="mbs-mobile-cta-wrap">
               <GooeyButton
-                to="/contact"
+                to="/project-planner"
                 variant="lime"
                 onClick={closeAll}
               >

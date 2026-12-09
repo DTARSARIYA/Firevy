@@ -522,7 +522,7 @@ function ProjectDetailView({ project }) {
                 </div>
 
                 <div className="pf-detail-actions">
-                  <GooeyButton to="/contact" variant="lime">
+                  <GooeyButton to="/project-planner" variant="lime">
                     Start a project like this
                   </GooeyButton>
 

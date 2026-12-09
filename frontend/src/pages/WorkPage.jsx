@@ -1025,7 +1025,7 @@ function ProjectDetail({ project }) {
           </div>
           <h2 className="ab-closing-title">Have a similar idea?</h2>
           <div className="ab-closing-actions">
-            <Link to="/contact" className="ab-pill-btn">
+            <Link to="/project-planner" className="ab-pill-btn">
               Start a project
               <span className="ab-pill-icon" aria-hidden="true">
                 <ArrowUpRight size={15} />
