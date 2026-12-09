@@ -74,6 +74,7 @@ export function GooeyButton({
   children,
   variant = "lime",
   icon = "arrow",
+  type = "button",
   className = "",
   target,
   rel,
@@ -117,7 +118,7 @@ export function GooeyButton({
   }
 
   return (
-    <button type="button" onClick={onClick} className={classes}>
+    <button type={type} onClick={onClick} className={classes}>
       {inner}
     </button>
   );
