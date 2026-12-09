@@ -1,10 +1,10 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { Link } from "react-router";
+import { ArrowDown } from "lucide-react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { faqs } from "../data/faqs";
-import "../styles/AboutPage.css";
+import { GooeyButton } from "../components/common/ShapePrimitives";
+import "../styles/ContactPage.css";
 
 gsap.registerPlugin(SplitText);
 
@@ -27,10 +27,13 @@ export default function FaqsPage() {
       if (!pageRef.current) return;
       ctx = gsap.context(() => {
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-        const label = pageRef.current.querySelector(".contact-hero .ab-label");
-        if (label) tl.from(label, { y: 18, opacity: 0, duration: 0.6 }, 0);
+        const label = pageRef.current.querySelector(".mbs-contact-eyebrow");
+        if (label) tl.from(label, { y: 16, opacity: 0, duration: 0.55 }, 0);
 
-        const lines = gsap.utils.toArray(".contact-hero .ab-hero-line", pageRef.current);
+        const lines = gsap.utils.toArray(
+          ".mbs-contact-title-text",
+          pageRef.current,
+        );
         if (lines.length) {
           const split = SplitText.create(lines, {
             type: "words,chars",
@@ -39,8 +42,8 @@ export default function FaqsPage() {
           splits.push(split);
           tl.from(
             split.chars,
-            { yPercent: 115, opacity: 0, duration: 0.8, stagger: 0.015 },
-            0.08
+            { yPercent: 115, opacity: 0, duration: 0.75, stagger: 0.014 },
+            0.06,
           );
         }
       }, pageRef);
@@ -53,26 +56,23 @@ export default function FaqsPage() {
   }, []);
 
   return (
-    <section className="section contact-section" id="faqs-page" ref={pageRef}>
-      <div className="container">
-        <div className="contact-hero">
-          <div className="ab-label" style={{ color: "#000" }}>
-            <span
-              className="ab-label-dot"
-              style={{ background: "#000" }}
-              aria-hidden="true"
-            />
-            <span
-              className="ab-dot"
-              style={{ background: "#000" }}
-              aria-hidden="true"
-            />
-            <span>ANYTHING ELSE?</span>
+    <section className="mbs-contact-page" id="faqs-page" ref={pageRef}>
+      <div className="mbs-container">
+        <div className="mbs-contact-hero">
+          <div className="mbs-contact-hero-left">
+            <div className="mbs-contact-eyebrow">
+              <span className="mbs-contact-eyebrow-dot" aria-hidden="true" />
+              <span>ANYTHING ELSE?</span>
+            </div>
+            <h1 className="mbs-contact-title">
+              <span className="mbs-contact-title-line mbs-contact-title-line--indented mbs-contact-title-text">
+                The answers to
+              </span>
+              <span className="mbs-contact-title-line mbs-contact-title-text">
+                your questions.
+              </span>
+            </h1>
           </div>
-          <h1 className="ab-hero-title">
-            <span className="ab-hero-line ab-hero-line--blue">The answers to</span>
-            <span className="ab-hero-line">your questions.</span>
-          </h1>
         </div>
 
         <div className="faq-section" style={{ marginTop: 0 }}>
@@ -81,12 +81,9 @@ export default function FaqsPage() {
               Find quick answers to common questions about our process,
               timelines, pricing, and how we work with teams.
             </p>
-            <Link to="/contact" className="btn faq-cta">
-              <span>Still have questions? Contact us</span>
-              <span className="faq-cta-icon" aria-hidden="true">
-                <ArrowUpRight size={16} />
-              </span>
-            </Link>
+            <GooeyButton to="/contact" variant="lime">
+              Still have questions? Contact us
+            </GooeyButton>
           </div>
 
           <div className="faq-list" id="faq-list">

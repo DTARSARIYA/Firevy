@@ -465,6 +465,39 @@ html.dark .mbs-contact-error {
   visibility: visible !important;
 }
 
+.mbs-contact-page .faq-item {
+  background: var(--mbs-surface);
+  border-color: var(--mbs-border);
+}
+
+.mbs-contact-page .faq-item:hover {
+  background: var(--mbs-control);
+  border-color: var(--mbs-muted);
+}
+
+.mbs-contact-page .faq-item.is-open {
+  background: var(--mbs-bg);
+  border-color: var(--mbs-ink);
+  box-shadow: 0 16px 36px rgba(1, 2, 2, 0.06);
+}
+
+.mbs-contact-page .faq-question {
+  color: var(--mbs-ink);
+}
+
+.mbs-contact-page .faq-desc,
+.mbs-contact-page .faq-panel-inner,
+.mbs-contact-page .faq-panel-inner p,
+.mbs-contact-page .faq-panel-inner li {
+  color: var(--mbs-subink);
+}
+
+.mbs-contact-page .faq-item.is-open .faq-arrow {
+  background: var(--mbs-lime);
+  border-color: var(--mbs-lime);
+  color: var(--mbs-lime-ink);
+}
+
 .mbs-contact-page .studio-socials a,
 .mbs-contact-page .faq-arrow {
   background: var(--mbs-lime);
