@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { useForm } from "react-hook-form";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import {
@@ -43,15 +44,22 @@ export default function Contact() {
   const [progress, setProgress] = useState(0);
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
-
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    source: "",
-    message: "",
-    newsletter: false,
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      source: "",
+      message: "",
+      newsletter: false,
+    },
   });
+  const source = watch("source");
 
   useLayoutEffect(() => {
     if (!sectionRef.current) return undefined;
@@ -93,16 +101,7 @@ export default function Contact() {
     };
   }, []);
 
-  const update = (e) => {
-    const { name, value, type, checked } = e.target;
-    setForm((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
-  };
-
-  const submit = (e) => {
-    e.preventDefault();
+  const submit = () => {
     setSent(true);
   };
 
@@ -286,30 +285,68 @@ export default function Contact() {
                 </GooeyButton>
               </div>
             ) : (
-              <form className="mbs-contact-form" onSubmit={submit}>
+              <form
+                className="mbs-contact-form"
+                onSubmit={handleSubmit(submit)}
+                noValidate
+              >
                 <div className="mbs-contact-form-row">
                   <div className="mbs-contact-field">
                     <input
                       className="mbs-contact-input"
-                      name="name"
-                      value={form.name}
-                      onChange={update}
                       placeholder="Name"
                       aria-label="Name"
-                      required
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "contact-name-error" : undefined}
+                      {...register("name", {
+                        required: "Please enter your name.",
+                        minLength: {
+                          value: 2,
+                          message: "Name must be at least 2 characters.",
+                        },
+                        maxLength: {
+                          value: 80,
+                          message: "Name must be 80 characters or fewer.",
+                        },
+                        validate: (value) =>
+                          value.trim().length > 0 || "Name cannot be blank.",
+                      })}
                     />
+                    {errors.name && (
+                      <span
+                        className="mbs-contact-error"
+                        id="contact-name-error"
+                        role="alert"
+                      >
+                        {errors.name.message}
+                      </span>
+                    )}
                   </div>
                   <div className="mbs-contact-field">
                     <input
                       className="mbs-contact-input"
-                      name="email"
                       type="email"
-                      value={form.email}
-                      onChange={update}
                       placeholder="Email Address"
                       aria-label="Email Address"
-                      required
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "contact-email-error" : undefined}
+                      {...register("email", {
+                        required: "Please enter your email address.",
+                        pattern: {
+                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                          message: "Please enter a valid email address.",
+                        },
+                      })}
                     />
+                    {errors.email && (
+                      <span
+                        className="mbs-contact-error"
+                        id="contact-email-error"
+                        role="alert"
+                      >
+                        {errors.email.message}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -317,21 +354,39 @@ export default function Contact() {
                   <div className="mbs-contact-field">
                     <input
                       className="mbs-contact-input"
-                      name="phone"
                       type="tel"
-                      value={form.phone}
-                      onChange={update}
                       placeholder="Phone (Optional)"
                       aria-label="Phone (Optional)"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? "contact-phone-error" : undefined}
+                      {...register("phone", {
+                        validate: (value) => {
+                          if (!value) return true;
+                          const digits = value.replace(/\D/g, "");
+                          return (
+                            (/^\+?[\d\s().-]+$/.test(value) &&
+                              digits.length >= 7 &&
+                              digits.length <= 15) ||
+                            "Please enter a valid phone number."
+                          );
+                        },
+                      })}
                     />
+                    {errors.phone && (
+                      <span
+                        className="mbs-contact-error"
+                        id="contact-phone-error"
+                        role="alert"
+                      >
+                        {errors.phone.message}
+                      </span>
+                    )}
                   </div>
                   <div className="mbs-contact-field">
                     <select
-                      className={`mbs-contact-select${form.source ? "" : " is-placeholder"}`}
-                      name="source"
-                      value={form.source}
-                      onChange={update}
+                      className={`mbs-contact-select${source ? "" : " is-placeholder"}`}
                       aria-label="How did you hear about Firevy?"
+                      {...register("source")}
                     >
                       <option value="">How did you hear about Firevy?</option>
                       {HEAR_ABOUT_OPTIONS.map((option) => (
@@ -350,22 +405,41 @@ export default function Contact() {
 
                 <textarea
                   className="mbs-contact-textarea"
-                  name="message"
-                  value={form.message}
-                  onChange={update}
                   placeholder="Tell us about your project"
                   aria-label="Tell us about your project"
                   rows="5"
-                  required
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "contact-message-error" : undefined}
+                  {...register("message", {
+                    required: "Please tell us about your project.",
+                    minLength: {
+                      value: 10,
+                      message: "Please provide at least 10 characters.",
+                    },
+                    maxLength: {
+                      value: 2000,
+                      message: "Message must be 2000 characters or fewer.",
+                    },
+                    validate: (value) =>
+                      value.trim().length >= 10 ||
+                      "Please provide at least 10 non-space characters.",
+                  })}
                 />
+                {errors.message && (
+                  <span
+                    className="mbs-contact-error"
+                    id="contact-message-error"
+                    role="alert"
+                  >
+                    {errors.message.message}
+                  </span>
+                )}
 
                 <label className="mbs-contact-checkbox-row">
                   <input
                     type="checkbox"
                     className="mbs-contact-checkbox"
-                    name="newsletter"
-                    checked={form.newsletter}
-                    onChange={update}
+                    {...register("newsletter")}
                   />
                   <span>
                     Subscribe to our newsletter for all the latest Firevy

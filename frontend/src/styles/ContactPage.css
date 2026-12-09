@@ -363,6 +363,34 @@
   box-shadow: 0 0 0 3px rgba(208, 255, 113, 0.35);
 }
 
+.mbs-contact-input[aria-invalid="true"],
+.mbs-contact-select[aria-invalid="true"],
+.mbs-contact-textarea[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.mbs-contact-input[aria-invalid="true"]:focus,
+.mbs-contact-select[aria-invalid="true"]:focus,
+.mbs-contact-textarea[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.15);
+}
+
+.mbs-contact-error {
+  display: block;
+  margin: 6px 2px 0;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mbs-contact-form > .mbs-contact-error {
+  margin: -10px 0 16px;
+}
+
+html.dark .mbs-contact-error {
+  color: #ff8a80;
+}
+
 .mbs-contact-checkbox-row {
   display: inline-flex;
   align-items: center;
