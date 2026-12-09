@@ -1,13 +1,85 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "../styles/PrivacyPolicyPage.css";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Privacy Policy page (/privacy-policy) styled after MadeByShape's
- * 2-column legal layout with Firevy.Co Software Solutions content.
+ * 2-column legal layout with Firevy.Co Software Solutions content
+ * and GSAP + ScrollTrigger text reveal animations.
  */
 export default function PrivacyPolicyPage() {
+  const pageRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const el = pageRef.current;
+    if (!el) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    const ctx = gsap.context(() => {
+      const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      heroTl
+        .from(".mbs-privacy-eyebrow", {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+        })
+        .from(
+          ".mbs-privacy-title",
+          {
+            y: 36,
+            opacity: 0,
+            duration: 0.75,
+          },
+          "-=0.35",
+        )
+        .from(
+          ".mbs-privacy-lead",
+          {
+            y: 28,
+            opacity: 0,
+            duration: 0.7,
+          },
+          "-=0.55",
+        )
+        .from(
+          ".mbs-privacy-intro",
+          {
+            y: 22,
+            opacity: 0,
+            duration: 0.65,
+          },
+          "-=0.45",
+        );
+
+      const sections = gsap.utils.toArray(".mbs-privacy-section", el);
+      sections.forEach((section) => {
+        const children = section.querySelectorAll("h2, h3, p, li");
+        gsap.from(children, {
+          y: 22,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.06,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="mbs-privacy-page" id="privacy-policy">
+    <section className="mbs-privacy-page" id="privacy-policy" ref={pageRef}>
       <div className="mbs-privacy-container">
         <div className="mbs-privacy-left">
           <div className="mbs-privacy-eyebrow">
