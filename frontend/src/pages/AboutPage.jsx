@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Award, Pause, Play, X } from "lucide-react";
 import { GooeyButton, InvertedCorner } from "../components/common/ShapePrimitives";
 import TeamPortraitCard from "../components/common/TeamPortraitCard";
@@ -18,14 +20,21 @@ import cultureImg from "../assets/about/our_culture.JPG";
 import tushilImg from "../assets/about/Tushil_mayani.JPG";
 import yashImg from "../assets/about/Yash_Mayani.JPG";
 import sahajImg from "../assets/about/Sahaj_Maniya.JPG";
+import purviImg from "../assets/about/Purvi.JPG";
+import rutvikImg from "../assets/about/Rutvik.JPG";
+import kreniImg from "../assets/about/Kreni.jpg";
+import officeImg from "../assets/studio-office.jpg";
 import "../styles/MadeByShapeAbout.css";
-
 const ARC_PHOTOS = [
   { src: teamImg, alt: "Firevy studio collaboration" },
   { src: tushilImg, alt: "Mr. Tushil Mayani — CEO & Co-Founder" },
   { src: cultureImg, alt: "Life and culture at Firevy" },
   { src: yashImg, alt: "Mr. Yash Mayani — CTO & Co-Founder" },
   { src: sahajImg, alt: "Sahaj Maniya — HR Lead & Project Manager" },
+  { src: officeImg, alt: "Firevy creative studio workspace" },
+  { src: purviImg, alt: "Purvi Pipaliya — Firevy team" },
+  { src: rutvikImg, alt: "Rutvik — Firevy team" },
+  { src: kreniImg, alt: "Kreni — Firevy team" },
 ];
 
 const LAURELS = [
@@ -80,8 +89,118 @@ const CLIENT_TILES = [
  */
 export default function AboutPage({ compactTop = false }) {
   const showreelRef = useRef(null);
+  const wheelContainerRef = useRef(null);
+  const wheelInnerRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [modalVideo, setModalVideo] = useState(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const setupWheel = () => {
+      const container = wheelContainerRef.current;
+      const innerContainer = wheelInnerRef.current;
+      if (!container || !innerContainer) return () => {};
+
+      const width = window.innerWidth;
+      const config =
+        width < 768
+          ? {
+              duration: 150,
+              repeatDelay: 7.5,
+              rotationMultiply: 18,
+              rotationOffset: 55,
+            }
+          : width < 1280
+            ? {
+                duration: 200,
+                repeatDelay: 8.3,
+                rotationMultiply: 15,
+                rotationOffset: 55,
+              }
+            : {
+                duration: 300,
+                repeatDelay: 10,
+                rotationMultiply: 12,
+                rotationOffset: 55,
+              };
+
+      const ctx = gsap.context(() => {
+        const items = innerContainer.querySelectorAll(".mbs-ab-wheel-item");
+        items.forEach((image, index) => {
+          image.setAttribute("data-index", String(index));
+          const angle = index * config.rotationMultiply - config.rotationOffset;
+          image.style.transform = `rotate(${angle}deg) translateX(-50%)`;
+          image.style.webkitTransform = `rotate(${angle}deg) translateX(-50%)`;
+        });
+
+        gsap.set(container, { rotation: 0 });
+        gsap.set(innerContainer, { rotation: 0 });
+
+        gsap.to(container, {
+          duration: config.duration,
+          rotation: -360,
+          ease: "none",
+          repeat: -1,
+        });
+
+        gsap.to(innerContainer, {
+          scrollTrigger: {
+            trigger: container,
+            scrub: true,
+            start: "top center",
+            end: "bottom bottom",
+          },
+          rotation: -40,
+          ease: "none",
+        });
+
+        gsap
+          .timeline({
+            repeat: -1,
+            repeatDelay: config.repeatDelay,
+          })
+          .call(() => {
+            const firstChild = innerContainer.firstElementChild;
+            const lastChild = innerContainer.lastElementChild;
+            if (!firstChild || !lastChild) return;
+            const lastIdx = parseInt(
+              lastChild.getAttribute("data-index") || "0",
+              10,
+            );
+            const newIdx = lastIdx + 1;
+            firstChild.setAttribute("data-index", String(newIdx));
+            const angle =
+              newIdx * config.rotationMultiply - config.rotationOffset;
+            firstChild.style.transform = `rotate(${angle}deg) translateX(-50%)`;
+            firstChild.style.webkitTransform = `rotate(${angle}deg) translateX(-50%)`;
+            innerContainer.appendChild(firstChild);
+          });
+      }, container);
+
+      return () => ctx.revert();
+    };
+
+    let cleanup = setupWheel();
+    let lastBucket =
+      window.innerWidth < 768 ? 0 : window.innerWidth < 1280 ? 1 : 2;
+
+    const onResize = () => {
+      const bucket =
+        window.innerWidth < 768 ? 0 : window.innerWidth < 1280 ? 1 : 2;
+      if (bucket !== lastBucket) {
+        lastBucket = bucket;
+        cleanup();
+        cleanup = setupWheel();
+      }
+    };
+
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      cleanup();
+    };
+  }, []);
 
   useEffect(() => {
     if (modalVideo) {
@@ -113,7 +232,7 @@ export default function AboutPage({ compactTop = false }) {
         className="mbs-ab-hero"
         style={compactTop ? { paddingTop: 48 } : undefined}
       >
-        <div className="mbs-container">
+        <div className="mbs-container mbs-ab-hero-head">
           <div className="mbs-pad">
             <div className="mbs-eyebrow">
               <span className="mbs-dot" aria-hidden="true" />
@@ -124,15 +243,32 @@ export default function AboutPage({ compactTop = false }) {
               <br />
               makes life better.
             </h1>
+          </div>
+        </div>
 
-            <div className="mbs-ab-arc">
-              {ARC_PHOTOS.map((photo) => (
-                <div className="mbs-ab-arc-card" key={photo.alt}>
-                  <img src={photo.src} alt={photo.alt} />
+        <div className="mbs-ab-wheel-viewport" aria-label="Firevy team gallery">
+          <div
+            className="mbs-ab-wheel-container"
+            ref={wheelContainerRef}
+          >
+            <div className="mbs-ab-wheel-inner" ref={wheelInnerRef}>
+              {ARC_PHOTOS.map((photo, index) => (
+                <div
+                  className="mbs-ab-wheel-item"
+                  key={`${photo.alt}-${index}`}
+                  data-index={index}
+                >
+                  <div className="mbs-ab-arc-card">
+                    <img src={photo.src} alt={photo.alt} />
+                  </div>
                 </div>
               ))}
             </div>
+          </div>
+        </div>
 
+        <div className="mbs-container">
+          <div className="mbs-pad">
             <GooeyButton
               variant="lime"
               onClick={() => {
