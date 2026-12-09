@@ -382,13 +382,24 @@ export default function AboutPage({ compactTop = false }) {
               <div className="mbs-testimonial-scrim" aria-hidden="true" />
 
               <div className="mbs-testimonial-quote-wrap">
-                <div className="mbs-testimonial-goo">
-                  <span className="mbs-testimonial-line">Behind the scenes</span>
-                  <span className="mbs-testimonial-line">
-                    at Firevy.Co Studio
-                  </span>
+                <div className="mbs-testimonial-goo-wrap">
+                  <InvertedCorner
+                    position="tl"
+                    className="mbs-hero-top-corner-r"
+                  />
+                  <div className="mbs-testimonial-goo">
+                    <span className="mbs-testimonial-line">
+                      Behind the scenes
+                    </span>
+                    <span className="mbs-testimonial-line">
+                      at Firevy.Co Studio
+                    </span>
+                  </div>
                 </div>
-                <div className="mbs-testimonial-author-cutout">
+                <div
+                  className="mbs-testimonial-author-cutout"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <GooeyButton
                     variant="lime"
                     icon="play"
@@ -396,6 +407,10 @@ export default function AboutPage({ compactTop = false }) {
                   >
                     Watch now
                   </GooeyButton>
+                  <InvertedCorner
+                    position="tl"
+                    className="mbs-hero-cta-corner-r"
+                  />
                   <InvertedCorner
                     position="tl"
                     className="mbs-hero-cta-corner-b"

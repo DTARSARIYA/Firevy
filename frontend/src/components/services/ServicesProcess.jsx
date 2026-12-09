@@ -9,6 +9,14 @@ import {
 } from "../../data/servicesPage";
 import { projects } from "../../data/projects";
 import { ClosingDeviconBackdrop } from "./ServicesDevIcons";
+import { InvertedCorner } from "../common/ShapePrimitives";
+
+const WORK_IMAGES = {
+  "nexaflow-enterprise-erp-portal": "/images/portfolio/hrms-app-services.png",
+  "vantage-ai-ticket-triage-automation":
+    "/images/portfolio/data-analytics-website.png",
+  "medpulse-patient-clinician-suite": "/images/portfolio/health-mobile-app.png",
+};
 
 /**
  * Enriched Services page sections: How we work process, Engagement models,
@@ -99,28 +107,48 @@ export default function ServicesProcess() {
           </div>
 
           <div className="sp-work-grid">
-            {featuredWork.map((project, idx) => (
-              <Link
-                key={project.slug}
-                to="/portfolio"
-                className="sp-work-card"
-              >
-                <div className={`sp-work-art sp-tone-${project.color || "blue"}`}>
-                  <span className="sp-post-art-grid" aria-hidden="true" />
-                  <span className="sp-work-index">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span className="sp-work-initials">{project.initials}</span>
-                  <span className="sp-work-metric">{project.metric}</span>
-                </div>
-                <div className="sp-work-meta">
-                  <span>{project.category}</span>
-                  <span>{project.year}</span>
-                </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-              </Link>
-            ))}
+            {featuredWork.map((project) => {
+              const photo =
+                WORK_IMAGES[project.slug] ||
+                "/images/portfolio/data-analytics-website.png";
+              const tags = [project.category, ...(project.deliverables || []).slice(0, 1)];
+              return (
+                <Link
+                  key={project.slug}
+                  to="/portfolio"
+                  className="sp-work-card mbs-project-card"
+                  data-cursor="arrow"
+                >
+                  <div
+                    className="mbs-project-media"
+                    style={{ marginBottom: 16 }}
+                  >
+                    <img src={photo} alt={project.title} loading="lazy" />
+                    <div className="mbs-project-drawer">
+                      <InvertedCorner
+                        position="tl"
+                        className="mbs-drawer-corner-l"
+                      />
+                      <InvertedCorner
+                        position="tl"
+                        className="mbs-drawer-corner-b"
+                      />
+                      {tags.map((tag) => (
+                        <span key={tag} className="mbs-tag-pill">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="sp-work-meta">
+                    <span>{project.category}</span>
+                    <span>{project.year}</span>
+                  </div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

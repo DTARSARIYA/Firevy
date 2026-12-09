@@ -1337,7 +1337,7 @@ html.dark .mbs-goo-dark .mbs-goo-circle {
   aspect-ratio: 16 / 9;
   border-radius: 16px;
   overflow: hidden;
-  background: #141518;
+  background: var(--mbs-bg);
   cursor: pointer;
 }
 
@@ -1369,8 +1369,15 @@ html.dark .mbs-goo-dark .mbs-goo-circle {
 .mbs-testimonial-quote-wrap {
   position: relative;
   z-index: 4;
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
   max-width: min(640px, 90%);
+}
+
+.mbs-testimonial-goo-wrap {
+  position: relative;
+  display: inline-block;
 }
 
 .mbs-testimonial-goo {
@@ -1425,14 +1432,14 @@ html.dark .mbs-goo-dark .mbs-goo-circle {
   object-fit: cover;
 }
 
-.mbs-testimonial-author-cutout strong {
+.mbs-testimonial-author-cutout > div > strong {
   display: block;
   font-size: 14px;
   font-weight: 500;
   color: var(--mbs-ink);
 }
 
-.mbs-testimonial-author-cutout span {
+.mbs-testimonial-author-cutout > div > span {
   display: block;
   font-size: 12px;
   font-weight: 300;

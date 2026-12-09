@@ -2,10 +2,32 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { studioPosts } from "../../data/servicesPage";
+import { InvertedCorner } from "../common/ShapePrimitives";
+import teamImg from "../../assets/about/team.jpeg";
+import cultureImg from "../../assets/about/our_culture.JPG";
+import tushilImg from "../../assets/about/Tushil_mayani.JPG";
+import yashImg from "../../assets/about/Yash_Mayani.JPG";
+import sahajImg from "../../assets/about/Sahaj_Maniya.JPG";
+import purviImg from "../../assets/about/Purvi.JPG";
+
+const SLIDER_MEDIA = [
+  { image: teamImg, avatar: tushilImg, author: "Tushil Mayani" },
+  { image: cultureImg, avatar: yashImg, author: "Yash Mayani" },
+  {
+    image: "/images/portfolio/data-analytics-website.png",
+    avatar: sahajImg,
+    author: "Sahaj Maniya",
+  },
+  {
+    image: "/images/portfolio/team-collaboration-app.png",
+    avatar: purviImg,
+    author: "Purvi Pipaliya",
+  },
+];
 
 /**
- * "Latest from our studio" — horizontal carousel with previous/next controls.
- * Scrolls one card at a time and disables the controls at either end.
+ * "Latest from our studio" — horizontal carousel with previous/next controls
+ * and MadeByShape bottom-left sliding author avatar cutouts on hover.
  */
 export default function StudioSlider() {
   const trackRef = useRef(null);
@@ -66,26 +88,48 @@ export default function StudioSlider() {
           </div>
         </div>
 
-        <div className="sp-slider-track" ref={trackRef}>
-          {studioPosts.map((post) => (
-            <Link
-              className="sp-post"
-              to={`/resources/${post.slug}`}
-              key={post.title}
-            >
-              <div className={`sp-post-art sp-tone-${post.tone}`}>
-                <span className="sp-post-art-grid" aria-hidden="true" />
-                <span className="sp-post-art-type">{post.initials}</span>
-                <span className="sp-post-art-tag">{post.tag}</span>
-              </div>
-              <div className="sp-post-meta">
-                <span className="sp-dot" aria-hidden="true" />
-                {post.read}
-              </div>
-              <h3 className="sp-post-title">{post.title}</h3>
-              <p className="sp-post-excerpt">{post.excerpt}</p>
-            </Link>
-          ))}
+        <div className="sp-slider-track" ref={trackRef} data-lenis-prevent>
+          {studioPosts.map((post, idx) => {
+            const media = SLIDER_MEDIA[idx % SLIDER_MEDIA.length];
+            return (
+              <Link
+                className="sp-post mbs-blog-card"
+                to={`/resources/${post.slug}`}
+                key={post.title}
+                data-cursor="arrow"
+              >
+                <div className="mbs-blog-thumb" style={{ marginBottom: 18 }}>
+                  <img
+                    src={media.image}
+                    alt={post.title}
+                    loading="lazy"
+                    className="mbs-blog-cover"
+                  />
+                  <div className="mbs-blog-author-drawer">
+                    <InvertedCorner
+                      position="tl"
+                      className="mbs-blog-corner-t"
+                    />
+                    <InvertedCorner
+                      position="tl"
+                      className="mbs-blog-corner-r"
+                    />
+                    <img
+                      src={media.avatar}
+                      alt={media.author}
+                      className="mbs-blog-author-avatar"
+                    />
+                  </div>
+                </div>
+                <div className="sp-post-meta">
+                  <span className="sp-dot" aria-hidden="true" />
+                  {post.read}
+                </div>
+                <h3 className="sp-post-title">{post.title}</h3>
+                <p className="sp-post-excerpt">{post.excerpt}</p>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

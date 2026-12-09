@@ -8,7 +8,6 @@ import ServicesExpertise from "../components/services/ServicesExpertise";
 import ServicesProcess from "../components/services/ServicesProcess";
 import ServiceDetail from "../components/services/ServiceDetail";
 import StudioSlider from "../components/services/StudioSlider";
-import ServiceCursor from "../components/common/ServiceCursor";
 import { expertiseIndex } from "../data/servicesPage";
 import "../styles/ServicesPage.css";
 
@@ -350,7 +349,6 @@ export default function ServicesPage() {
 
   return (
     <div className="services-page" ref={pageRef}>
-      <ServiceCursor />
       <ServicesHero />
       <ServicesExpertise />
       <ServicesProcess />

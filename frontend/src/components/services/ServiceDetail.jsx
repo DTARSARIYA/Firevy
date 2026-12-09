@@ -560,6 +560,7 @@ export default function ServiceDetail({ service }) {
                   key={rel.slug}
                   to={`/services/${rel.slug}`}
                   className="sp-related-card"
+                  data-cursor="arrow"
                 >
                   <div className="sp-related-body">
                     <div className="sp-process-top">

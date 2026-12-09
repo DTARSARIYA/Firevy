@@ -475,16 +475,22 @@ export default function Hero() {
               <div className="mbs-testimonial-scrim" aria-hidden="true" />
 
               <div className="mbs-testimonial-quote-wrap">
-                <div className="mbs-testimonial-goo">
-                  <span className="mbs-testimonial-line">
-                    &ldquo; Firevy created
-                  </span>
-                  <span className="mbs-testimonial-line">
-                    something better than I ever
-                  </span>
-                  <span className="mbs-testimonial-line">
-                    could have imagined
-                  </span>
+                <div className="mbs-testimonial-goo-wrap">
+                  <InvertedCorner
+                    position="tl"
+                    className="mbs-hero-top-corner-r"
+                  />
+                  <div className="mbs-testimonial-goo">
+                    <span className="mbs-testimonial-line">
+                      &ldquo; Firevy created
+                    </span>
+                    <span className="mbs-testimonial-line">
+                      something better than I ever
+                    </span>
+                    <span className="mbs-testimonial-line">
+                      could have imagined
+                    </span>
+                  </div>
                 </div>
 
                 <div className="mbs-testimonial-author-cutout">

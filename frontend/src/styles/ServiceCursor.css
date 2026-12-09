@@ -23,9 +23,9 @@
   height: 56px;
   margin: -28px 0 0 -28px;
   border-radius: 50%;
-  background: var(--blue, #1768d5);
-  color: #fff;
-  box-shadow: 0 10px 28px rgba(23, 104, 213, 0.32);
+  background: #d0ff71;
+  color: #010202;
+  box-shadow: 0 10px 28px rgba(1, 2, 2, 0.16);
 }
 
 .svc-cursor-bubble svg {

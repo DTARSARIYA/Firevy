@@ -33,6 +33,7 @@ export default function ServicesExpertise() {
                     <Link
                       className="sp-service-row"
                       to={`/services/${item.slug}`}
+                      data-cursor="arrow"
                     >
                       <span className="sp-service-row-left">
                         <span className="sp-service-num">
