@@ -113,13 +113,11 @@ export default function Header({ isDark = false, onToggleTheme }) {
   // Lock background scrolling when mobile menu opens
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-
     if (mobileOpen) {
       window.__lenis?.stop();
     } else {
       window.__lenis?.start();
     }
-
     return () => {
       document.body.style.overflow = "";
       window.__lenis?.start();
