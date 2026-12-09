@@ -1427,3 +1427,72 @@ html:not(.dark) .mbs-article-checklist-dot {
     margin-top: 95px !important;
   }
 }
+
+/* =========================================
+   BLOG CATEGORY NAV — DARK THEME FIX
+   Match Our Work category navigation
+========================================= */
+
+html.dark .mbs-blogpage .mbs-blog-label {
+  color: #ffffff;
+}
+
+html.dark .mbs-blogpage .mbs-editorial-category {
+  color: #77787c;
+  background: transparent;
+}
+
+html.dark .mbs-blogpage .mbs-editorial-category:hover,
+html.dark .mbs-blogpage .mbs-editorial-category.is-active {
+  color: #ffffff;
+  background: transparent;
+}
+
+html.dark .mbs-blogpage .mbs-editorial-category-name {
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-transform: lowercase;
+}
+
+html.dark .mbs-blogpage .mbs-editorial-count {
+  color: #858589;
+  font-size: 14px;
+}
+
+html.dark .mbs-blogpage .mbs-editorial-category.is-active
+.mbs-editorial-count {
+  color: #858589;
+}
+
+/* Category spacing */
+html.dark .mbs-blogpage .mbs-blog-filters.mbs-editorial-filters {
+  column-gap: 46px;
+  row-gap: 8px;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  html.dark .mbs-blogpage .mbs-editorial-category-name {
+    font-size: clamp(34px, 5.5vw, 54px);
+  }
+
+  html.dark .mbs-blogpage .mbs-blog-filters.mbs-editorial-filters {
+    column-gap: 30px;
+    row-gap: 14px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  html.dark .mbs-blogpage .mbs-editorial-category-name {
+    font-size: 29px;
+    letter-spacing: -1.5px;
+  }
+
+  html.dark .mbs-blogpage .mbs-blog-filters.mbs-editorial-filters {
+    column-gap: 20px;
+    row-gap: 14px;
+  }
+}
