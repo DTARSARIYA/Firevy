@@ -122,7 +122,7 @@ export default function Footer() {
         <div className="mbs-footer-grid">
           <div className="mbs-footer-lead">
             <h3>Do you like what you see?</h3>
-            <GooeyButton to="/contact" variant="lime">
+            <GooeyButton to="/project-planner" variant="lime">
               Start a project
             </GooeyButton>
 
@@ -233,8 +233,8 @@ export default function Footer() {
             <span>|</span>
             <span>All Rights Reserved</span>
             <span>|</span>
-            <Link to="/faqs" className="mbs-link">
-              Privacy Policy
+            <Link to="/privacy-policy" className="mbs-link">
+              <span>Privacy Policy</span>
             </Link>
           </div>
         </div>
