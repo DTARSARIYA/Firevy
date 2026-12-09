@@ -101,8 +101,14 @@ export default function Header({ isDark = false, onToggleTheme }) {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (mobileOpen) {
+      window.__lenis?.stop();
+    } else {
+      window.__lenis?.start();
+    }
     return () => {
       document.body.style.overflow = "";
+      window.__lenis?.start();
     };
   }, [mobileOpen]);
 
@@ -337,7 +343,10 @@ export default function Header({ isDark = false, onToggleTheme }) {
         </div>
 
         {/* MOBILE FULL-WIDTH SLIDE-DOWN MENU */}
-        <div className={`mbs-mobile-drawer ${mobileOpen ? "is-open" : ""}`}>
+        <div
+          className={`mbs-mobile-drawer ${mobileOpen ? "is-open" : ""}`}
+          data-lenis-prevent
+        >
           <div className="mbs-mobile-inner">
             <div className="mbs-mobile-eyebrow">
               <span className="mbs-dot" aria-hidden="true" />
