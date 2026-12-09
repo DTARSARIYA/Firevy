@@ -354,8 +354,8 @@ export default function Header({ isDark = false, onToggleTheme }) {
                 <Link
                   to="/resources"
                   className={`mbs-nav-link ${
-                    pathname.startsWith("/resources")
-                      ? "is-active"
+pathname.startsWith("/resources") ||
+pathname.startsWith("/blog")                      ? "is-active"
                       : ""
                   }`}
                   onClick={closeAll}

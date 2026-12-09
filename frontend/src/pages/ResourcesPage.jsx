@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import StudioSlider from "../components/services/StudioSlider";
+import BlogPage from "./BlogPage";
+import { blogPostMap } from "../data/blogData";
 import "../styles/ServicesPage.css";
 import "../styles/ResourcesPage.css";
 
@@ -1173,11 +1175,14 @@ function ResourcesOverview() {
 
 export default function ResourcesPage() {
   const { slug } = useParams();
-  const activeItem = slug
-    ? resourceItems.find((item) => item.slug === slug)
-    : null;
 
-  if (slug && !activeItem) {
+  if (!slug || slug === "blog" || blogPostMap[slug]) {
+    return <BlogPage basePath="/resources" />;
+  }
+
+  const activeItem = resourceItems.find((item) => item.slug === slug);
+
+  if (!activeItem) {
     return (
       <div className="resources-page">
         <section className="rs-sub-hero">
@@ -1185,12 +1190,12 @@ export default function ResourcesPage() {
             <ResourceLabel>404 / Resource not found</ResourceLabel>
             <h1 className="rs-sub-title">This page doesn&rsquo;t exist.</h1>
             <p className="rs-sub-subtitle">
-              The resource collection you&rsquo;re looking for could not be
-              found. Explore all collections from the main library.
+              The article or resource collection you&rsquo;re looking for could
+              not be found. Explore all articles from our studio blog.
             </p>
             <div className="rs-closing-actions" style={{ marginTop: 36 }}>
               <Link to="/resources" className="rs-pill-btn">
-                Back to resources
+                Back to blog
                 <span className="rs-pill-icon" aria-hidden="true">
                   <ArrowLeft size={15} />
                 </span>
@@ -1202,9 +1207,5 @@ export default function ResourcesPage() {
     );
   }
 
-  return activeItem ? (
-    <ResourceDetailPage item={activeItem} />
-  ) : (
-    <ResourcesOverview />
-  );
+  return <ResourceDetailPage item={activeItem} />;
 }
