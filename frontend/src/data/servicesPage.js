@@ -1013,7 +1013,7 @@ export const servicesFaqs = [
 
 export const studioPosts = [
   {
-    slug: "insights",
+    slug: "how-to-write-a-product-brief-that-actually-gets-built",
     title: "How to write a product brief that actually gets built",
     excerpt:
       "A practical template for turning a fuzzy idea into a scope your team can genuinely ship.",
@@ -1023,7 +1023,7 @@ export const studioPosts = [
     initials: "PB",
   },
   {
-    slug: "insights",
+    slug: "design-systems-that-survive-their-second-year",
     title: "Design systems that survive their second year",
     excerpt:
       "Why tokens, naming and governance matter far more than the component library itself.",
@@ -1033,7 +1033,7 @@ export const studioPosts = [
     initials: "DS",
   },
   {
-    slug: "insights",
+    slug: "custom-software-or-off-the-shelf-a-fair-comparison",
     title: "Custom software or off-the-shelf? A fair comparison",
     excerpt:
       "A clear-eyed way to decide where engineering time actually pays back for your business.",
@@ -1043,7 +1043,7 @@ export const studioPosts = [
     initials: "CS",
   },
   {
-    slug: "insights",
+    slug: "what-good-technical-seo-looks-like-after-launch",
     title: "What good technical SEO looks like after launch",
     excerpt:
       "Speed, structure and content hygiene — the unglamorous work that quietly compounds.",

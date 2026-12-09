@@ -13,6 +13,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  Pause,
   Play,
 } from "lucide-react";
 import { faqs } from "../../data/faqs";
@@ -36,7 +37,10 @@ const HEAR_ABOUT_OPTIONS = [
 export default function Contact() {
   const [sent, setSent] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
-  const [isMuted, setIsMuted] = useState(true);
+  const [playerActive, setPlayerActive] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [progress, setProgress] = useState(0);
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
 
@@ -102,14 +106,58 @@ export default function Contact() {
     setSent(true);
   };
 
-  const toggleVideoSound = () => {
+  const handlePlayInCard = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    setPlayerActive(true);
+    setIsPaused(false);
+    video.currentTime = 0;
+    video.loop = false;
+    video.muted = false;
+    video.play().catch(() => {
+      video.muted = true;
+      video.play();
+    });
+  };
+
+  const handleTogglePause = () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
       video.play();
+      setIsPaused(false);
+    } else {
+      video.pause();
+      setIsPaused(true);
     }
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
+  };
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video || !playerActive) return;
+    setCurrentTime(video.currentTime || 0);
+    if (video.duration) {
+      setProgress((video.currentTime / video.duration) * 100);
+    }
+  };
+
+  const handleVideoEnded = () => {
+    const video = videoRef.current;
+    setPlayerActive(false);
+    setIsPaused(false);
+    setCurrentTime(0);
+    setProgress(0);
+    if (video) {
+      video.muted = true;
+      video.loop = true;
+      video.play();
+    }
+  };
+
+  const formatTime = (sec) => {
+    const mins = Math.floor(sec / 60);
+    const secs = Math.floor(sec % 60);
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   };
 
   return (
@@ -150,18 +198,49 @@ export default function Contact() {
               className="mbs-contact-media-video"
               src="/videos/showreel.mp4"
               autoPlay
-              muted={isMuted}
-              loop
+              muted
+              loop={!playerActive}
               playsInline
+              onTimeUpdate={handleTimeUpdate}
+              onEnded={handleVideoEnded}
             />
-            <button
-              type="button"
-              className="mbs-contact-media-play"
-              onClick={toggleVideoSound}
-              aria-label={isMuted ? "Unmute studio video" : "Mute studio video"}
-            >
-              <Play size={15} fill="currentColor" style={{ marginLeft: 2 }} />
-            </button>
+
+            {!playerActive ? (
+              <button
+                type="button"
+                className="mbs-contact-media-play"
+                onClick={handlePlayInCard}
+                aria-label="Play studio video"
+              >
+                <Play size={15} fill="currentColor" style={{ marginLeft: 2 }} />
+              </button>
+            ) : (
+              <>
+                <div className="mbs-contact-media-controls">
+                  <button
+                    type="button"
+                    className="mbs-contact-media-pause"
+                    onClick={handleTogglePause}
+                    aria-label={isPaused ? "Resume video" : "Pause video"}
+                  >
+                    {isPaused ? (
+                      <Play size={13} fill="currentColor" style={{ marginLeft: 1 }} />
+                    ) : (
+                      <Pause size={13} fill="currentColor" />
+                    )}
+                  </button>
+                  <span className="mbs-contact-media-time">
+                    {formatTime(currentTime)}
+                  </span>
+                </div>
+                <div className="mbs-contact-media-progress-track">
+                  <div
+                    className="mbs-contact-media-progress-fill"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+              </>
+            )}
           </div>
         </div>
 

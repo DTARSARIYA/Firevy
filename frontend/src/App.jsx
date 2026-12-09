@@ -15,6 +15,7 @@ import WorkPage from "./pages/WorkPage";
 import AboutPage from "./pages/AboutPage";
 import ProcessPage from "./pages/ProcessPage";
 import ResourcesPage from "./pages/ResourcesPage";
+import BlogPage from "./pages/BlogPage";
 import CompanyPage from "./pages/CompanyPage";
 import ContactPage from "./pages/ContactPage";
 import FaqsPage from "./pages/FaqsPage";
@@ -52,9 +53,11 @@ export default function App() {
           {/* PROCESS */}
           <Route path="/process" element={<ProcessPage />} />
 
-          {/* RESOURCES */}
+          {/* RESOURCES & BLOG */}
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/resources/:slug" element={<ResourcesPage />} />
+          <Route path="/blog" element={<BlogPage basePath="/blog" />} />
+          <Route path="/blog/:slug" element={<BlogPage basePath="/blog" />} />
 
           {/* COMPANY */}
           <Route
