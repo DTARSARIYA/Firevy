@@ -172,14 +172,14 @@ html.dark .mbs-header.has-dropdown-open .mbs-header-bar::before {
 
 .mbs-header-brand img {
   display: block;
-  height: 32px;
+  height: 38px;
   width: auto;
   object-fit: contain;
 }
 
 @media (min-width: 1024px) {
   .mbs-header-brand img {
-    height: 36px;
+    height: 44px;
   }
 }
 

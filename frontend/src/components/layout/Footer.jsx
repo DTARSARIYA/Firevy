@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import { Github, Instagram, Linkedin } from "lucide-react";
-import Logo from "../common/Logo";
+import footerLogo from "../../assets/firevy_logo_footer.png";
 import { GooeyButton, InvertedCorner } from "../common/ShapePrimitives";
 
 function XIcon() {
@@ -216,7 +216,13 @@ export default function Footer() {
         {/* BOTTOM LEGAL BAR */}
         <div className="mbs-footer-bottom">
           <div className="mbs-footer-bottom-left">
-            <Logo theme="dark" />
+            <Link to="/" aria-label="Firevy Home" className="firevy-logo-link">
+              <img
+                src={footerLogo}
+                alt="Firevy"
+                className="firevy-logo-image"
+              />
+            </Link>
             <span>
               &copy; Firevy.Co Ltd {currentYear} | ISO 27001:2013 Certified
             </span>
