@@ -365,13 +365,9 @@ export default function Contact() {
               </div>
             </div>
 
-            <a href="mailto:contact@firevy.co" className="btn studio-btn">
-              <Mail size={16} />
-              <span>Email our team</span>
-              <span className="studio-btn-icon" aria-hidden="true">
-                <ArrowUpRight size={16} />
-              </span>
-            </a>
+            <GooeyButton href="mailto:contact@firevy.co" variant="lime">
+              Email our team
+            </GooeyButton>
           </div>
 
           <div className="studio-media">
@@ -394,12 +390,9 @@ export default function Contact() {
               Find quick answers to common questions about our process,
               timelines, pricing, and how we work with teams.
             </p>
-            <Link to="/faqs" className="btn faq-cta">
-              <span>View All FAQs</span>
-              <span className="faq-cta-icon" aria-hidden="true">
-                <ArrowUpRight size={16} />
-              </span>
-            </Link>
+            <GooeyButton to="/faqs" variant="lime">
+              View All FAQs
+            </GooeyButton>
           </div>
 
           <div className="faq-list" id="faq-list">

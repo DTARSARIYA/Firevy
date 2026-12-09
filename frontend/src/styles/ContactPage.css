@@ -102,13 +102,18 @@
 
 .mbs-contact-arrow-badge:hover {
   background: var(--mbs-lime-hover);
-  transform: scale(1.06) rotate(8deg);
+  transform: scale(1.06);
 }
 
 .mbs-contact-arrow-badge svg {
   width: clamp(22px, 2.8vw, 36px);
   height: clamp(22px, 2.8vw, 36px);
   stroke-width: 1.75;
+  transition: transform 0.25s ease;
+}
+
+.mbs-contact-arrow-badge:hover svg {
+  transform: rotate(45deg);
 }
 
 /* PORTRAIT VIDEO / MEDIA CARD ON RIGHT */
@@ -365,6 +370,34 @@
 }
 
 /* DARK MODE SUPPORT FOR STUDIO & FAQ BELOW */
+.mbs-contact-page * {
+  font-weight: 400 !important;
+}
+
+.mbs-contact-eyebrow {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.mbs-contact-page .studio-socials a,
+.mbs-contact-page .faq-arrow {
+  background: var(--mbs-lime);
+  border-color: var(--mbs-lime);
+  color: var(--mbs-lime-ink);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.mbs-contact-page .studio-socials a:hover,
+.mbs-contact-page .faq-trigger:hover .faq-arrow {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.mbs-contact-page .studio-address svg {
+  color: #111111;
+}
+
 html.dark .mbs-contact-page .studio-card {
   background: var(--mbs-surface);
   border-color: var(--mbs-border);
