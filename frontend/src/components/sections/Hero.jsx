@@ -1,6 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ArrowUpRight, Play, X } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import { GooeyButton, InvertedCorner } from "../common/ShapePrimitives";
 import BlogAndAiBand from "./BlogAndAiBand";
 import firevyPromoVideo from "../../assets/videos/firevy-promo-green.mp4";
@@ -162,17 +165,223 @@ function ProjectCard({ project }) {
   );
 }
 
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
 export default function Hero() {
+  const pageRef = useRef(null);
+  const heroVideoRef = useRef(null);
   const [modalVideo, setModalVideo] = useState(null);
+
+  useLayoutEffect(() => {
+    const pageEl = pageRef.current;
+    if (!pageEl) return undefined;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return undefined;
+
+    let cancelled = false;
+    let played = false;
+    let listening = false;
+    let startHeroReveal = null;
+    const splits = [];
+    let scrollCtx;
+
+    const setupScrollAnimations = () => {
+      if (cancelled || !pageRef.current || scrollCtx) return;
+      const runScrollCtx = () => {
+        if (cancelled || !pageRef.current || scrollCtx) return;
+        scrollCtx = gsap.context(() => {
+          const headings = gsap.utils.toArray(
+            ".mbs-manifesto-text, .mbs-work-heading, .mbs-expertise-heading, .mbs-love-heading, .mbs-blog-heading, .mbs-ai-heading",
+            pageEl
+          );
+          headings.forEach((el) => {
+            const lineSplit = SplitText.create(el, {
+              type: "lines,words",
+              mask: "lines",
+              wordsClass: "mbs-split-word",
+            });
+            splits.push(lineSplit);
+            gsap.from(lineSplit.lines, {
+              yPercent: 110,
+              opacity: 0,
+              duration: 0.85,
+              ease: "power4.out",
+              stagger: 0.08,
+              scrollTrigger: {
+                trigger: el,
+                start: "top 86%",
+                once: true,
+              },
+            });
+          });
+
+          const workCards = gsap.utils.toArray(
+            ".mbs-work-section .mbs-project-card",
+            pageEl
+          );
+          if (workCards.length) {
+            gsap.from(workCards, {
+              y: 36,
+              opacity: 0,
+              duration: 0.75,
+              ease: "power3.out",
+              stagger: 0.12,
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: ".mbs-work-columns",
+                start: "top 84%",
+                once: true,
+              },
+            });
+          }
+
+          const serviceRows = gsap.utils.toArray(".mbs-service-row", pageEl);
+          if (serviceRows.length) {
+            gsap.from(serviceRows, {
+              y: 26,
+              opacity: 0,
+              duration: 0.65,
+              ease: "power3.out",
+              stagger: 0.08,
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: ".mbs-service-rows",
+                start: "top 86%",
+                once: true,
+              },
+            });
+          }
+        }, pageEl);
+        ScrollTrigger.refresh();
+      };
+
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(runScrollCtx);
+      } else {
+        runScrollCtx();
+      }
+    };
+
+    const heroCtx = gsap.context(() => {
+      const video = heroVideoRef.current;
+      const eyebrow = pageEl.querySelector(".mbs-hero-eyebrow-abs");
+      const lineTexts = gsap.utils.toArray(".mbs-hero-line-inner", pageEl);
+      const ctas = gsap.utils.toArray(
+        ".mbs-hero-cta-box .mbs-goo-btn, .mbs-hero-cta-box .mbs-hero-team-link",
+        pageEl
+      );
+      const founderPill = pageEl.querySelector(".mbs-hero .mbs-founder-pill");
+
+      const heroTl = gsap.timeline({
+        paused: true,
+        defaults: { ease: "expo.out" },
+        onComplete: () => {
+          gsap.set([video, eyebrow, ...ctas, founderPill].filter(Boolean), {
+            clearProps: "transform,opacity",
+          });
+        },
+      });
+
+      if (video) {
+        heroTl.from(
+          video,
+          { scale: 1.1, opacity: 0, duration: 1.15, ease: "power3.out" },
+          0
+        );
+      }
+      if (eyebrow) {
+        heroTl.from(
+          eyebrow,
+          { y: 16, opacity: 0, duration: 0.55, ease: "power3.out" },
+          0.08
+        );
+      }
+      if (lineTexts.length) {
+        const headlineSplit = SplitText.create(lineTexts, {
+          type: "words,chars",
+          wordsClass: "mbs-split-word",
+        });
+        splits.push(headlineSplit);
+        heroTl.from(
+          headlineSplit.chars,
+          {
+            yPercent: 115,
+            rotateZ: 2.5,
+            opacity: 0,
+            duration: 0.9,
+            stagger: { each: 0.015, from: "start" },
+          },
+          0.14
+        );
+      }
+      if (ctas.length) {
+        heroTl.from(
+          ctas,
+          { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" },
+          0.42
+        );
+      }
+      if (founderPill) {
+        heroTl.from(
+          founderPill,
+          { y: 22, scale: 0.92, opacity: 0, duration: 0.65, ease: "back.out(1.4)" },
+          0.56
+        );
+      }
+
+      startHeroReveal = () => {
+        if (played) return;
+        played = true;
+        if (video) {
+          try {
+            video.currentTime = 0;
+            video.play()?.catch(() => {});
+          } catch {
+            // Ignore autoplay restriction
+          }
+        }
+        heroTl.play();
+        setupScrollAnimations();
+      };
+
+      if (window.__loaderDone || !window.__loaderActive) {
+        startHeroReveal();
+      } else {
+        if (video) {
+          video.pause();
+        }
+        heroTl.pause(0);
+        listening = true;
+        window.addEventListener("firevy:loader-complete", startHeroReveal, {
+          once: true,
+        });
+      }
+    }, pageEl);
+
+    return () => {
+      cancelled = true;
+      if (listening && startHeroReveal) {
+        window.removeEventListener("firevy:loader-complete", startHeroReveal);
+      }
+      splits.forEach((s) => s.revert());
+      scrollCtx?.revert();
+      heroCtx.revert();
+    };
+  }, []);
 
   useEffect(() => {
     if (modalVideo) {
       window.__lenis?.stop();
-    } else {
+    } else if (!window.__loaderActive) {
       window.__lenis?.start();
     }
     return () => {
-      window.__lenis?.start();
+      if (!window.__loaderActive) {
+        window.__lenis?.start();
+      }
     };
   }, [modalVideo]);
 
@@ -185,13 +394,14 @@ export default function Hero() {
   }, []);
 
   return (
-    <div className="mbs-home">
+    <div className="mbs-home" ref={pageRef}>
       {/* SECTION 1: HERO WITH GOOEY CUTOUT & VIDEO PILL */}
       <section className="mbs-hero" id="home">
         <div className="mbs-container">
           <div className="mbs-pad">
             <div className="mbs-hero-frame">
               <video
+                ref={heroVideoRef}
                 className="mbs-hero-video"
                 src={firevyPromoVideo}
                 preload="auto"
@@ -216,11 +426,25 @@ export default function Hero() {
 
                   <h1 className="mbs-hero-goo-title">
                     <span className="mbs-hero-goo-line is-first">
-                      A digital design and
+                      <span className="mbs-hero-line-mask">
+                        <span className="mbs-hero-line-inner">
+                          A digital design and
+                        </span>
+                      </span>
                     </span>
-                    <span className="mbs-hero-goo-line">software agency</span>
+                    <span className="mbs-hero-goo-line">
+                      <span className="mbs-hero-line-mask">
+                        <span className="mbs-hero-line-inner">
+                          software agency
+                        </span>
+                      </span>
+                    </span>
                     <span className="mbs-hero-goo-line is-last">
-                      built for scale
+                      <span className="mbs-hero-line-mask">
+                        <span className="mbs-hero-line-inner">
+                          built for scale
+                        </span>
+                      </span>
                     </span>
                   </h1>
                 </div>

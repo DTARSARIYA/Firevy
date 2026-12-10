@@ -205,11 +205,13 @@ export default function AboutPage({ compactTop = false }) {
   useEffect(() => {
     if (modalVideo) {
       window.__lenis?.stop();
-    } else {
+    } else if (!window.__loaderActive) {
       window.__lenis?.start();
     }
     return () => {
-      window.__lenis?.start();
+      if (!window.__loaderActive) {
+        window.__lenis?.start();
+      }
     };
   }, [modalVideo]);
 
