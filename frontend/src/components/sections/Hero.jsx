@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { ArrowUpRight, Play, X } from "lucide-react";
 import { GooeyButton, InvertedCorner } from "../common/ShapePrimitives";
 import BlogAndAiBand from "./BlogAndAiBand";
+import firevyPromoVideo from "../../assets/videos/firevy-promo-green.mp4";
 import showreelVideo from "../../assets/videos/showreel.mp4";
 import workWebappVideo from "../../assets/videos/work-webapp.mp4";
 import workEcomVideo from "../../assets/videos/work-ecom.mp4";
@@ -192,7 +193,7 @@ export default function Hero() {
             <div className="mbs-hero-frame">
               <video
                 className="mbs-hero-video"
-                src={showreelVideo}
+                src={firevyPromoVideo}
                 preload="auto"
                 autoPlay
                 loop
