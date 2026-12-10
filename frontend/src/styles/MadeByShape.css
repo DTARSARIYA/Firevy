@@ -838,12 +838,6 @@ html.dark .mbs-goo-dark .mbs-goo-circle {
   color: var(--mbs-ink);
 }
 
-@media (min-width: 1024px) {
-  .mbs-manifesto-text {
-    text-indent: 11rem;
-  }
-}
-
 .mbs-about-actions {
   display: flex;
   align-items: center;
@@ -1202,12 +1196,6 @@ html.dark .mbs-goo-dark .mbs-goo-circle {
   line-height: 1.05;
   letter-spacing: -0.025em;
   color: #ffffff;
-}
-
-@media (min-width: 1280px) {
-  .mbs-expertise-heading {
-    text-indent: 6rem;
-  }
 }
 
 .mbs-expertise-copy p {
