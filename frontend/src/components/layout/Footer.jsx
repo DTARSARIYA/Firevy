@@ -280,9 +280,9 @@ export default function Footer() {
                 href="tel:+917069370629"
                 className="mbs-link"
               >
-                +91 7069370629
+                +91 7069370627
                 <br />
-                +91 7069370623
+               
               </a>
 
               <a
