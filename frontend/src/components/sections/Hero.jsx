@@ -6,7 +6,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { GooeyButton, InvertedCorner } from "../common/ShapePrimitives";
 import BlogAndAiBand from "./BlogAndAiBand";
-import firevyPromoVideo from "../../assets/videos/firevy-promo-green.mp4";
+import desktopHeroVideo from "../../assets/videos/video_desktop_16x9_1920x1080.mp4";
+import laptopHeroVideo from "../../assets/videos/video_laptop_16x9_1280x720.mp4";
+import mobilePortraitHeroVideo from "../../assets/videos/video_mobile_9x16_1080x1920.mp4";
+import mobileLiteHeroVideo from "../../assets/videos/video_mobile_lite_9x16_720x1280.mp4";
+import mobileFourFiveHeroVideo from "../../assets/videos/video_mobile_4x5_1080x1350.mp4";
+import squareHeroVideo from "../../assets/videos/video_square_1x1_1080x1080.mp4";
+import tabletHeroVideo from "../../assets/videos/video_tablet_4x3_1440x1080.mp4";
 import showreelVideo from "../../assets/videos/showreel.mp4";
 import workWebappVideo from "../../assets/videos/work-webapp.mp4";
 import workEcomVideo from "../../assets/videos/work-ecom.mp4";
@@ -14,6 +20,32 @@ import workBrandVideo from "../../assets/videos/work-brand.mp4";
 import tushilImg from "../../assets/about/Tushil_mayani.JPG";
 import sahajImg from "../../assets/about/Sahaj_Maniya.JPG";
 import cultureImg from "../../assets/about/our_culture.JPG";
+
+function getHeroPromoVideo() {
+  if (window.matchMedia("(max-width: 375px)").matches) {
+    return mobileLiteHeroVideo;
+  }
+  if (window.matchMedia("(max-width: 479px)").matches) {
+    return mobilePortraitHeroVideo;
+  }
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    return mobileFourFiveHeroVideo;
+  }
+  if (
+    window.matchMedia(
+      "(min-width: 768px) and (max-width: 1023px) and (orientation: landscape)"
+    ).matches
+  ) {
+    return tabletHeroVideo;
+  }
+  if (window.matchMedia("(min-width: 768px) and (max-width: 1023px)").matches) {
+    return squareHeroVideo;
+  }
+  if (window.matchMedia("(max-width: 1439px)").matches) {
+    return laptopHeroVideo;
+  }
+  return desktopHeroVideo;
+}
 
 const CLIENT_LOGOS = [
   "Google",
@@ -164,7 +196,21 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 export default function Hero() {
   const pageRef = useRef(null);
   const heroVideoRef = useRef(null);
+  const [heroPromoVideo, setHeroPromoVideo] = useState(getHeroPromoVideo);
   const [modalVideo, setModalVideo] = useState(null);
+
+  useEffect(() => {
+    const updateHeroPromoVideo = () => {
+      setHeroPromoVideo(getHeroPromoVideo());
+    };
+
+    window.addEventListener("resize", updateHeroPromoVideo);
+    window.addEventListener("orientationchange", updateHeroPromoVideo);
+    return () => {
+      window.removeEventListener("resize", updateHeroPromoVideo);
+      window.removeEventListener("orientationchange", updateHeroPromoVideo);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const pageEl = pageRef.current;
@@ -397,7 +443,7 @@ export default function Hero() {
               <video
                 ref={heroVideoRef}
                 className="mbs-hero-video"
-                src={firevyPromoVideo}
+                src={heroPromoVideo}
                 preload="auto"
                 autoPlay
                 loop
