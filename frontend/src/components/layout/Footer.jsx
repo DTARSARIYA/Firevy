@@ -256,12 +256,13 @@ export default function Footer() {
               </Link>
 
               <Link
-                to="/company/brochure"
+                 to="/company/careers"
                 className="mbs-link"
+              onClick={() => window.scrollTo(0, 0)}
               >
-                Brochure
-              </Link>
-
+  Careers
+  <span className="mbs-footer-new-badge">Hiring</span>
+</Link>
               <Link to="/contact" className="mbs-link">
                 Contact
               </Link>
@@ -321,8 +322,6 @@ export default function Footer() {
                 className="firevy-logo-image"
               />
             </Link>
-
-            
           </div>
 
           <div className="mbs-footer-bottom-right">

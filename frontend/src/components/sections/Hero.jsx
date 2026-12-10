@@ -14,12 +14,6 @@ import workBrandVideo from "../../assets/videos/work-brand.mp4";
 import tushilImg from "../../assets/about/Tushil_mayani.JPG";
 import sahajImg from "../../assets/about/Sahaj_Maniya.JPG";
 import cultureImg from "../../assets/about/our_culture.JPG";
-import brandIdentityImg from "../../assets/landing/brand-identity.jpg";
-import websitesImg from "../../assets/landing/websites.jpg";
-import softwareImg from "../../assets/landing/software.jpg";
-import cloudDevopsImg from "../../assets/landing/cloud-devops.jpg";
-import aiAutomationImg from "../../assets/landing/ai-automation.jpg";
-import logisticsCloudImg from "../../assets/landing/logistics-cloud.jpg";
 
 const CLIENT_LOGOS = [
   "Google",
@@ -72,7 +66,7 @@ const RIGHT_PROJECTS = [
     client: "CargoLink Logistics",
     title: "Zero-downtime AWS migration & automated CI/CD",
     tags: ["Cloud", "DevOps"],
-    image: logisticsCloudImg,
+    image: "/images/portfolio/data-analytics-website.png",
   },
 ];
 
@@ -80,27 +74,27 @@ const EXPERTISE_ROWS = [
   {
     title: "Brand Identity",
     to: "/services/brand-identity",
-    image: brandIdentityImg,
+    image: "/images/portfolio/career-counseling-portal.png",
   },
   {
     title: "Websites",
     to: "/services/web-mobile-apps",
-    image: websitesImg,
+    image: "/images/portfolio/health-mobile-app.png",
   },
   {
     title: "Software",
     to: "/services/custom-software",
-    image: softwareImg,
+    image: "/images/portfolio/hrms-app-services.png",
   },
   {
     title: "Cloud & DevOps",
     to: "/services/cloud-devops",
-    image: cloudDevopsImg,
+    image: "/images/portfolio/sharepoint-power-platform.png",
   },
   {
     title: "AI & Automation",
     to: "/services/product-ux-design",
-    image: aiAutomationImg,
+    image: "/images/portfolio/data-analytics-website.png",
   },
 ];
 
@@ -677,6 +671,7 @@ export default function Hero() {
   ))}
 </div>
                 </div>
+                
               </div>
             </div>
           </div>

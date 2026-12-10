@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Printer } from "lucide-react";
 import { GooeyButton, InvertedCorner } from "../components/common/ShapePrimitives";
 import TeamPortraitCard from "../components/common/TeamPortraitCard";
 import AboutPage from "./AboutPage";
+import CareersSection from "../components/sections/CareersSection";
 import {
   aboutSubNav,
   brochureData,
@@ -503,66 +504,11 @@ function BrochureView() {
   );
 }
 
-const CAREERS = [
-  {
-    n: "01",
-    tag: "Remote · Full-time",
-    title: "Frontend Engineer",
-    desc: "Craft accessible, responsive React interfaces and modular component systems.",
-  },
-  {
-    n: "02",
-    tag: "Remote · Full-time",
-    title: "Backend Engineer",
-    desc: "Design reliable APIs, data pipelines, and resilient cloud integrations.",
-  },
-  {
-    n: "03",
-    tag: "Remote · Full-time",
-    title: "Product Designer",
-    desc: "Shape end-to-end digital product journeys from discovery to polished UI.",
-  },
-];
-
 function CareersView() {
   return (
     <div className="mbs-about-page">
       <SubPageNav activeSlug="careers" />
-
-      <section style={{ padding: "56px 0 88px" }}>
-        <div className="mbs-container">
-          <div className="mbs-pad">
-            <div className="mbs-eyebrow">
-              <span className="mbs-dot" aria-hidden="true" />
-              Careers
-            </div>
-            <h1 className="mbs-work-heading" style={{ marginBottom: 18 }}>
-              Build meaningful products with us.
-            </h1>
-            <p className="mbs-ab-story-copy" style={{ maxWidth: 680 }}>
-              We collaborate across locations and time zones with people who
-              value ownership, curiosity, and craft.
-            </p>
-
-            <div className="mbs-editorial-grid-3">
-              {CAREERS.map((role) => (
-                <article className="mbs-editorial-card" key={role.n}>
-                  <span className="mbs-tag-pill">
-                    {role.n} · {role.tag}
-                  </span>
-                  <h3>{role.title}</h3>
-                  <p>{role.desc}</p>
-                  <div style={{ marginTop: "auto", paddingTop: 12 }}>
-                    <Link to="/contact" className="mbs-link">
-                      Apply via contact <ArrowUpRight size={14} />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <CareersSection />
     </div>
   );
 }
