@@ -27,6 +27,11 @@ const adminSchema = new mongoose.Schema(
       default: "admin",
       enum: ["admin"],
     },
+    tokenVersion: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
   },
   { timestamps: true }
 );

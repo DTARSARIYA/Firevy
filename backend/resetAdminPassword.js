@@ -33,6 +33,7 @@ try {
   }
 
   admin.password = password;
+  admin.tokenVersion = (admin.tokenVersion ?? 0) + 1;
   await admin.save();
 
   console.log("Admin password updated successfully.");

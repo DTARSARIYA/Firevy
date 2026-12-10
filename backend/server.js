@@ -48,7 +48,7 @@ const apiLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 
-// Stricter admin login rate limit
+// Stricter limit for authentication and credential changes
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
@@ -56,7 +56,7 @@ const loginLimiter = rateLimit({
   legacyHeaders: false,
   message: {
     success: false,
-    message: "Too many login attempts. Please try again later.",
+    message: "Too many authentication attempts. Please try again later.",
   },
 });
 
@@ -70,6 +70,7 @@ app.get("/", (req, res) => {
 
 // API routes
 app.use("/api/auth/login", loginLimiter);
+app.use("/api/auth/change-credentials", loginLimiter);
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/contact", contactRoutes);
@@ -113,19 +114,17 @@ app.use((error, req, res, next) => {
 
 // Create the initial admin from environment variables
 const createInitialAdmin = async () => {
+  const existingAdmin = await Admin.findOne();
+
+  if (existingAdmin) {
+    console.log("An admin account already exists.");
+    return;
+  }
+
   const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
 
   if (!ADMIN_NAME || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
     throw new Error("Admin environment variables are missing.");
-  }
-
-  const existingAdmin = await Admin.findOne({
-    email: ADMIN_EMAIL.trim().toLowerCase(),
-  });
-
-  if (existingAdmin) {
-    console.log("Initial admin account already exists.");
-    return;
   }
 
   await Admin.create({

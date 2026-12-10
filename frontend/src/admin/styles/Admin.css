@@ -190,10 +190,56 @@
   transition: .25s ease;
 }
 
+.admin-password-input {
+  position: relative;
+}
+
+.admin-password-input input {
+  padding-right: 48px;
+}
+
+.admin-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  color: #777;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.admin-password-toggle:hover,
+.admin-password-toggle:focus-visible {
+  color: var(--firevy-orange);
+}
+
+.admin-password-toggle:focus-visible {
+  outline: 2px solid var(--firevy-orange);
+  outline-offset: 2px;
+}
+
 .admin-field input:focus {
   border-color: var(--firevy-orange);
   background: #fff;
   box-shadow: 0 0 0 3px rgba(255,107,53,.09);
+}
+
+.admin-field input[aria-invalid="true"] {
+  border-color: #d94343;
+}
+
+.admin-field-error {
+  display: block;
+  margin-top: 7px;
+  color: #d94343;
+  font-size: 11px;
 }
 
 .admin-primary-btn {
@@ -217,10 +263,44 @@
   box-shadow: 0 9px 22px rgba(255,107,53,.2);
 }
 
+.admin-primary-btn:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+
+.admin-primary-btn:disabled:hover {
+  background: var(--firevy-orange);
+  transform: none;
+  box-shadow: none;
+}
+
 .admin-login-error {
   margin-top: 14px;
   color: #d94343;
   font-size: 12px;
+}
+
+.admin-login-success {
+  margin: -18px 0 18px;
+  color: #287a49;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-login-switch {
+  display: block;
+  margin: 18px auto 0;
+  padding: 0;
+  color: #555;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-login-switch:hover {
+  color: var(--firevy-orange-dark);
 }
 
 /* =================================

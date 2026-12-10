@@ -26,6 +26,13 @@ const protect = async (req, res, next) => {
       });
     }
 
+    if ((decoded.tokenVersion ?? 0) !== (admin.tokenVersion ?? 0)) {
+      return res.status(401).json({
+        success: false,
+        message: "Your session has expired. Please log in again.",
+      });
+    }
+
     req.admin = admin;
     next();
   } catch (error) {
