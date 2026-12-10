@@ -8,6 +8,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import ScrollToTop from "../common/ScrollToTop";
 import ShapeCursor from "../common/ShapeCursor";
+import FirevyLoader from "../common/FirevyLoader";
 import {
   GooeySvgFilters,
   StickyContactBadge,
@@ -72,6 +73,9 @@ export default function Layout() {
     });
 
     window.__lenis = lenis;
+    if (window.__loaderActive) {
+      lenis.stop();
+    }
     lenis.on("scroll", ScrollTrigger.update);
 
     const tick = (time) => lenis.raf(time * 1000);
@@ -95,6 +99,7 @@ export default function Layout() {
 
   return (
     <div className="mbs-site-shell">
+      <FirevyLoader />
       <GooeySvgFilters />
       <ScrollToTop />
       <Header

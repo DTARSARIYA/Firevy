@@ -1,7 +1,8 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import gsap from "gsap";
 import Logo from "../common/Logo";
 import { GooeyButton } from "../common/ShapePrimitives";
 import teamPhoto from "../../assets/about/team.jpeg";
@@ -69,8 +70,80 @@ export default function Header({ isDark = false, onToggleTheme }) {
 
   const lastYRef = useRef(0);
   const mobileRef = useRef(false);
+  const headerRef = useRef(null);
 
   mobileRef.current = mobileOpen;
+
+  // Staggered navbar reveal synced after FirevyLoader finishes
+  useLayoutEffect(() => {
+    const headerEl = headerRef.current;
+    if (!headerEl) return undefined;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return undefined;
+
+    let played = false;
+    let listening = false;
+    let startHeaderReveal = null;
+
+    const ctx = gsap.context(() => {
+      const brand = headerEl.querySelector(".mbs-header-brand");
+      const navItems = gsap.utils.toArray(".mbs-desktop-nav .mbs-nav-item", headerEl);
+      const actionItems = gsap.utils.toArray(".mbs-header-actions > *", headerEl);
+      const targets = [brand, ...navItems, ...actionItems].filter(Boolean);
+
+      const tl = gsap.timeline({
+        paused: true,
+        defaults: { ease: "power4.out" },
+        onComplete: () => {
+          gsap.set(targets, { clearProps: "transform,opacity" });
+        },
+      });
+
+      if (brand) {
+        tl.from(brand, { y: -18, opacity: 0, duration: 0.65 }, 0);
+      }
+      if (navItems.length) {
+        tl.from(
+          navItems,
+          { y: -16, opacity: 0, duration: 0.55, stagger: 0.06 },
+          0.08
+        );
+      }
+      if (actionItems.length) {
+        tl.from(
+          actionItems,
+          { y: -16, opacity: 0, duration: 0.55, stagger: 0.07 },
+          0.22
+        );
+      }
+
+      startHeaderReveal = () => {
+        if (played) return;
+        played = true;
+        tl.play();
+      };
+
+      if (window.__loaderDone || !window.__loaderActive) {
+        startHeaderReveal();
+      } else {
+        tl.pause(0);
+        listening = true;
+        window.addEventListener("firevy:loader-complete", startHeaderReveal, {
+          once: true,
+        });
+      }
+    }, headerEl);
+
+    return () => {
+      if (listening && startHeaderReveal) {
+        window.removeEventListener("firevy:loader-complete", startHeaderReveal);
+      }
+      ctx.revert();
+    };
+  }, []);
 
   // Header scroll behavior
   useEffect(() => {
@@ -148,6 +221,7 @@ export default function Header({ isDark = false, onToggleTheme }) {
 
       {/* HEADER */}
       <header
+        ref={headerRef}
         className={`mbs-header ${
           scrolled ? "is-scrolled" : ""
         } ${hidden ? "is-hidden" : ""} ${

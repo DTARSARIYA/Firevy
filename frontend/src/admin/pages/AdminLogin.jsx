@@ -1,14 +1,11 @@
 
 import React, { useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { ArrowUpRight, LockKeyhole } from "lucide-react";
 import "../styles/Admin.css";
 
-const API_URL = "http://localhost:5000/api";
-
 export default function AdminLogin() {
   const navigate = useNavigate();
-  const location = useLocation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,54 +14,45 @@ export default function AdminLogin() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-
     setError("");
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/auth/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-          password,
-        }),
-      });
+      const response = await fetch(
+        "http://localhost:5000/api/auth/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email.trim(),
+            password,
+          }),
+        }
+      );
 
       const data = await response.json();
 
-      if (!response.ok || !data.success || !data.token) {
+      if (!response.ok || !data.success) {
         throw new Error(
           data.message || "Invalid email or password."
         );
       }
 
-      // Remove old persistent authentication
-      localStorage.removeItem("firevy_admin_token");
-      localStorage.removeItem("firevy_admin");
+      // Store backend authentication token
+      localStorage.setItem("firevy_admin_token", data.token);
 
-      // Save authentication only in this browser tab
-      sessionStorage.setItem(
-        "firevy_admin_token",
-        data.token
-      );
-
-      sessionStorage.setItem(
+      // Store admin information
+      localStorage.setItem(
         "firevy_admin",
-        JSON.stringify(data.admin || {})
+        JSON.stringify(data.admin)
       );
 
-      // Redirect to originally requested admin page
-      const destination = location.state?.from?.pathname;
+      // Keep compatibility with existing protected route
+      sessionStorage.setItem("firevy_admin_logged_in", "true");
 
-      if (destination?.startsWith("/admin") &&
-          destination !== "/admin/login") {
-        navigate(destination, { replace: true });
-      } else {
-        navigate("/admin/dashboard", { replace: true });
-      }
+      navigate("/admin/dashboard");
     } catch (err) {
       setError(
         err.message === "Failed to fetch"
@@ -78,6 +66,7 @@ export default function AdminLogin() {
 
   return (
     <div className="admin-app admin-login-page">
+
       <section className="admin-login-visual">
         <div className="admin-login-brand">
           FIREVY<span>.</span>
@@ -104,13 +93,13 @@ export default function AdminLogin() {
         </div>
 
         <div className="admin-login-visual-footer">
-          © {new Date().getFullYear()} FIREVY STUDIO.
-          ALL RIGHTS RESERVED.
+          © {new Date().getFullYear()} FIREVY STUDIO. ALL RIGHTS RESERVED.
         </div>
       </section>
 
       <section className="admin-login-form-area">
         <div className="admin-login-card">
+
           <div className="admin-login-mobile-brand">
             FIREVY<span>.</span>
           </div>
@@ -182,9 +171,7 @@ export default function AdminLogin() {
               className="admin-primary-btn"
               disabled={loading}
             >
-              {loading
-                ? "Signing In..."
-                : "Sign In To Dashboard"}
+              {loading ? "Signing In..." : "Sign In To Dashboard"}
 
               {!loading && (
                 <ArrowUpRight
@@ -209,6 +196,7 @@ export default function AdminLogin() {
           >
             Protected administrator access · Firevy Studio
           </p>
+
         </div>
       </section>
     </div>
