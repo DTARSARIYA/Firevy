@@ -307,6 +307,7 @@ export default function Hero() {
 
     const heroCtx = gsap.context(() => {
       const video = heroVideoRef.current;
+      const videoScrim = pageEl.querySelector(".mbs-hero-scrim");
       const eyebrow = pageEl.querySelector(".mbs-hero-eyebrow-abs");
       const lineTexts = gsap.utils.toArray(".mbs-hero-line-inner", pageEl);
       const ctas = gsap.utils.toArray(
@@ -319,17 +320,39 @@ export default function Hero() {
         paused: true,
         defaults: { ease: "expo.out" },
         onComplete: () => {
-          gsap.set([video, eyebrow, ...ctas, founderPill].filter(Boolean), {
-            clearProps: "transform,opacity",
-          });
+          gsap.set(
+            [video, videoScrim, eyebrow, ...ctas, founderPill].filter(Boolean),
+            {
+              clearProps: "transform,opacity,clipPath",
+            }
+          );
         },
       });
 
       if (video) {
-        heroTl.from(
+        heroTl.fromTo(
           video,
-          { scale: 1.1, opacity: 0, duration: 1.15, ease: "power3.out" },
+          {
+            clipPath: "inset(100% 0% 0% 0%)",
+            scale: 1.08,
+            opacity: 0,
+          },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            scale: 1,
+            opacity: 1,
+            duration: 1.15,
+            ease: "power3.out",
+          },
           0
+        );
+      }
+      if (videoScrim) {
+        heroTl.fromTo(
+          videoScrim,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.8, ease: "power2.out" },
+          0.1
         );
       }
       if (eyebrow) {
