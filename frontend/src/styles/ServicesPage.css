@@ -408,8 +408,8 @@ html.dark .sp-dev-tone-blue {
 .sp-hero-line {
   display: block;
   overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 .sp-hero-line:first-child {
@@ -419,8 +419,8 @@ html.dark .sp-dev-tone-blue {
 .sp-closing-line {
   display: block;
   overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 .sp-hero-split {
@@ -511,7 +511,7 @@ html.dark .sp-dev-tone-blue {
 .sp-group-stage {
   position: relative;
   margin: 40px 0 0;
-  min-height: clamp(82px, 18.5vw, 272px);
+  min-height: clamp(82px, 20vw, 292px);
   overflow: hidden;
 }
 
@@ -526,6 +526,11 @@ html.dark .sp-dev-tone-blue {
   letter-spacing: -0.055em;
   color: var(--sp-ink);
   will-change: transform;
+}
+
+.sp-group-name > div {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 .sp-group-devicons {
