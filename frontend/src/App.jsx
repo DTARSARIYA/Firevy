@@ -67,6 +67,10 @@ export default function App() {
             element={<Navigate to="/company/about-firevy" replace />}
           />
           <Route path="/company/:slug" element={<CompanyPage />} />
+          <Route
+            path="/careers"
+            element={<Navigate to="/company/careers" replace />}
+          />
 
           {/* CONTACT */}
           <Route path="/contact" element={<ContactPage />} />

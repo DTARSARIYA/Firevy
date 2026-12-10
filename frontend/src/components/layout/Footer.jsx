@@ -256,10 +256,10 @@ export default function Footer() {
               </Link>
 
               <Link
-  to="/company/careers"
-  className="mbs-link"
-  onClick={() => window.scrollTo(0, 0)}
->
+                 to="/company/careers"
+                className="mbs-link"
+              onClick={() => window.scrollTo(0, 0)}
+              >
   Careers
   <span className="mbs-footer-new-badge">Hiring</span>
 </Link>
